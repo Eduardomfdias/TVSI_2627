@@ -1,0 +1,22 @@
+## Trabalho_CP6/gap_cases_cp6.json
+OK  F-31   {"weight": null, "zone": "LOCAL", "express": false}     esperado={"status": "INVALID", "fee": null} oraculo={"status": "INVALID", "fee": null}
+OK  F-32   {"weight": "500", "zone": "LOCAL", "express": false}    esperado={"status": "INVALID", "fee": null} oraculo={"status": "INVALID", "fee": null}
+OK  F-33   {"weight": 500, "zone": null, "express": false}         esperado={"status": "INVALID", "fee": null} oraculo={"status": "INVALID", "fee": null}
+OK  F-34   {"weight": 500, "zone": "", "express": false}           esperado={"status": "INVALID", "fee": null} oraculo={"status": "INVALID", "fee": null}
+OK  F-35   {"weight": 500, "zone": "LOCAL", "express": null}       esperado={"status": "INVALID", "fee": null} oraculo={"status": "INVALID", "fee": null}
+OK  F-36   {"weight": 1000, "zone": "REMOTE", "express": false}    esperado={"status": "OK", "fee": 9}         oraculo={"status": "OK", "fee": 9}
+OK  F-37   {"weight": 1001, "zone": "REMOTE", "express": false}    esperado={"status": "OK", "fee": 12}        oraculo={"status": "OK", "fee": 12}
+OK  F-38   {"weight": 5000, "zone": "REMOTE", "express": false}    esperado={"status": "OK", "fee": 12}        oraculo={"status": "OK", "fee": 12}
+OK  F-39   {"weight": 5001, "zone": "REMOTE", "express": false}    esperado={"status": "OK", "fee": 16}        oraculo={"status": "OK", "fee": 16}
+OK  F-40   {"weight": 20000, "zone": "REMOTE", "express": false}   esperado={"status": "OK", "fee": 16}        oraculo={"status": "OK", "fee": 16}
+OK  F-41   {"weight": 1000, "zone": "REMOTE", "express": true}     esperado={"status": "OK", "fee": 15}        oraculo={"status": "OK", "fee": 15}
+OK  F-42   {"weight": 1001, "zone": "REMOTE", "express": true}     esperado={"status": "OK", "fee": 18}        oraculo={"status": "OK", "fee": 18}
+OK  F-43   {"weight": 20000, "zone": "REMOTE", "express": true}    esperado={"status": "UNAVAILABLE", "fee": null} oraculo={"status": "UNAVAILABLE", "fee": null}
+OK  F-44   {"weight": 0, "zone": "REMOTE", "express": true}        esperado={"status": "INVALID", "fee": null} oraculo={"status": "INVALID", "fee": null}
+OK  F-45   {"weight": 19999, "zone": "LOCAL", "express": false}    esperado={"status": "OK", "fee": 12}        oraculo={"status": "OK", "fee": 12}
+OK  F-46   {"weight": 10000, "zone": "REMOTE", "express": true}    esperado={"status": "UNAVAILABLE", "fee": null} oraculo={"status": "UNAVAILABLE", "fee": null}
+OK  F-47   {"weight": 10001, "zone": "REMOTE", "express": true}    esperado={"status": "UNAVAILABLE", "fee": null} oraculo={"status": "UNAVAILABLE", "fee": null}
+OK  F-48   {"weight": 12500, "zone": "REMOTE", "express": true}    esperado={"status": "UNAVAILABLE", "fee": null} oraculo={"status": "UNAVAILABLE", "fee": null}
+OK  F-49   {"weight": 15000, "zone": "REMOTE", "express": true}    esperado={"status": "UNAVAILABLE", "fee": null} oraculo={"status": "UNAVAILABLE", "fee": null}
+
+Expectativas divergentes do oráculo: 0
