@@ -30,9 +30,8 @@ O trabalho cobre integralmente os quatro checkpoints (**CP01 a CP04**):
 ```text
 TVSI_2627/
 ├── README.md                                  # Documentação principal e guia de reprodução
-├── Relatorio_Consolidado.md                   # Relatório técnico consolidado do projeto (CP01 a CP04)
 ├── MANIFEST_ENTREGA.md                        # Manifesto de integridade criptográfica SHA-256
-├── AUDITORIA_FINAL_ENTREGA.md                 # Relatório de auditoria técnica profunda
+├── historico/                                 # Relatórios de auditoria e consolidados CP04/CP05 (fora do ZIP de entrega)
 ├── CLAUDE.md                                  # Guia de contexto e convenções do projeto
 ├── .gitignore                                 # Regras de exclusão Git (macOS, Python)
 ├── TVSI_T08_Grupo5_CP04.zip                   # Arquivo final de submissão do Grupo 5
@@ -136,18 +135,18 @@ python3 Trabalho_CP4/audit_cp4.py
 
 ---
 
-## 5. Rastreabilidade de Defeitos de Software (`shipping.py`)
+## 5. Defeitos observados (descrição só por sintoma)
 
-A baseline oficial `shipping.py` foi preservada intacta, isolando quatro defeitos de implementação:
+A baseline `shipping.py` ficou intacta. Os defeitos descrevem-se apenas por input, resultado esperado pelas BR e resultado observado, sem hipóteses de causa no código:
 
-| ID | Regra | Localização | Descrição do Defeito | Casos que Falham na Suite Final |
-|---|:---:|:---:|---|---|
-| **DEF-01** | BR-01 | Linha 3 | `weight >= 20000`: off-by-one rejeita peso máximo válido (20000g) como `INVALID`. | `H-07` |
-| **DEF-02** | BR-02 | Linha 7 | `weight < 1000`: off-by-one cobra tarifa de Tier 2 (8€) a 1000g em vez de Tier 1 (5€). | `H-03` |
-| **DEF-03** | BR-03 | Linha 14 | `fee = 4`: sobrescrita destrutiva da taxa base em encomendas para zona `REMOTE`. | `H-10, H-12, H-13, F-18, F-29` |
-| **DEF-04** | BR-04 | Linha 5 | `weight > 10000`: limiar de indisponibilidade `REMOTE + express` em 10kg em vez de 5kg. | `H-14, F-19, F-30` |
+| ID | Regra | Input | Esperado (BR) | Observado | Casos que falham na suite final |
+|---|:---:|---|---|---|---|
+| **DEF-01** | BR-01, BR-02 | 20000, LOCAL, false | OK / 12 | INVALID / null | `H-07` |
+| **DEF-02** | BR-02 | 1000, LOCAL, false | OK / 5 | OK / 8 | `H-03` |
+| **DEF-03** | BR-02, BR-03 | 500, REMOTE, false | OK / 9 | OK / 4 | `H-10, H-12, H-13, F-18, F-29` |
+| **DEF-04** | BR-04, BR-05 | 5001, REMOTE, true | UNAVAILABLE / null | OK / 10 | `H-14, F-19, F-30` |
 
-*Total de falhas na suite final: 1 (DEF-01) + 1 (DEF-02) + 5 (DEF-03) + 3 (DEF-04) = 10 casos FAIL.*
+*Total de falhas na suite final: 1 (DEF-01) + 1 (DEF-02) + 5 (DEF-03) + 3 (DEF-04) = 10 casos FAIL.* Os casos de lacuna do CP06 estão em `Trabalho_CP6/runs/RUN-CP6-20261205-183401/RUN_SUMMARY.md`.
 
 ---
 
@@ -156,3 +155,14 @@ A baseline oficial `shipping.py` foi preservada intacta, isolando quatro defeito
 - **Fixture Inicial de IA (`ai_candidates.json`):** Gerado por Codex (GPT-6) no âmbito pedagógico da UC.
 - **Ferramenta de Assistência do Grupo:** Claude Sonnet 4.6 (Anthropic Claude Code) utilizado como acelerador de desenvolvimento e testes.
 - **Supervisão e Decisão Humana:** 100% das asserções, inputs, resultados esperados e classificações de defeitos foram verificados manualmente pela equipa com base estrita nas regras BR-01 a BR-08.
+
+---
+
+## CP06 — Relatório quase final e demonstração (9/12/2026)
+
+- Rascunho do relatório final: `Trabalho_CP6/Relatorio_Final_rascunho.md`
+- Suite humana original congelada (H-01..H-16, commit `54ec4d3`): `Trabalho_CP6/baseline_humana/`
+- Workbook principal (template do docente alargado e preenchido): `Trabalho_CP6/TestResults_T08_CP06_template.xlsx`
+- Execução oficial: `Trabalho_CP6/runs/RUN-CP6-20261205-183401/` (ver `RUN_SUMMARY.md`)
+- Guião da demonstração: `Trabalho_CP6/DEMO.md` (script `Trabalho_CP6/tools/demo.sh`)
+- Correções pendentes até 15/12: `Trabalho_CP6/CP6_pendentes.md`

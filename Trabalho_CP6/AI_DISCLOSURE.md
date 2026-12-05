@@ -21,9 +21,9 @@ Substitui formalmente a secção que havia sido indevidamente acrescentada ao fi
 
 Em conformidade com as boas práticas de auditoria de software, a documentação e os registos do Grupo 5 distinguem claramente quatro papéis distintos:
 
-1. **Operador da Execução (`Operator` / `Runner`):** O indivíduo ou sessão técnica que invocou o comando do runner no sistema operativo (atualmente pendente de confirmação nominal nos ficheiros `ENVIRONMENT.txt` de CP05, assinalado como `Tester: a confirmar (sessão Claude Code na máquina de Eduardo Dias)`).
+1. **Operador da Execução (`Operator` / `Runner`):** O indivíduo ou sessão técnica que invocou o comando do runner no sistema operativo (RUN-CP5-20261122-212810: Rui Carneiro, confirmado pelo grupo em 05-12-2026 e acrescentado como nota ao `ENVIRONMENT.txt`; RUN-CP6-20261205-183401: Eduardo Dias).
 2. **Autor do Teste (`Author`):** O responsável pelo desenho conceptual e especificação dos casos de teste (ex.: Eduardo Dias e Rui Carneiro para a suite humana no CP02; equipa conjunta para os casos de lacuna F-31..F-47).
-3. **Revisor do Resultado (`Validator` / `Reviewer`):** O elemento humano que inspecionou e atestou a conformidade do veredicto do runner com a especificação (ex.: Érica Moreira para a suite humana; Beatriz Barbosa para os candidatos IA e F-17..F-30; casos F-31..F-47 pendentes de validação nominal).
+3. **Revisor do Resultado (`Validator` / `Reviewer`):** O elemento humano que inspecionou e atestou a conformidade do veredicto do runner com a especificação (ex.: Érica Moreira para a suite humana; Beatriz Barbosa para os candidatos IA e F-17..F-30; resultados do RUN-CP5 validados por Eduardo Dias, Érica Moreira e Beatriz Barbosa; expectativas F-31..F-49 validadas por Rui Carneiro em 05-12-2026).
 4. **Assistência de IA (`AI Assistant`):** Ferramenta tecnológica de suporte utilizada na automação, formulação de código de suporte ou rascunhos de documentação.
 
 ---

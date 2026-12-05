@@ -50,7 +50,7 @@ Cada defeito foi reproduzido três vezes em processos novos, sempre com o mesmo 
 
 ## 5. Comparação entre a suite humana e a suite de IA
 
-Comparámos os primeiros 12 casos da suite (a), H-01 a H-12 (fixados antes do cálculo), com os 12 candidatos de IA. A suite humana cobre 8 das 10 fronteiras, não tem expectativas erradas nem duplicados, e deteta DEF-01, DEF-02 e DEF-03. A suite de IA cobre 3 fronteiras e tem três expectativas erradas e um duplicado. Com as expectativas originais deteta apenas o DEF-03. Se as expectativas fossem corrigidas, os mesmos inputs mostrariam DEF-02, DEF-03 e DEF-04, mas nunca o DEF-01, porque nenhum candidato testa 20000 g. A suite (a) completa, com 16 casos, deteta os quatro defeitos.
+Comparámos os primeiros 12 casos da suite (a), H-01 a H-12 (fixados antes do cálculo), com os 12 candidatos de IA. A suite humana cobre 8 das 10 fronteiras, não tem expectativas erradas nem duplicados, e deteta DEF-01, DEF-02 e DEF-03. A suite de IA cobre 3 fronteiras e tem três expectativas erradas e um duplicado. Nesta métrica, "duplicados" conta apenas os duplicados dentro da própria suite de IA (o AI-10 é igual ao AI-01). A sobreposição com casos humanos foi motivo de rejeição na revisão e não entra nesta contagem. Com as expectativas originais deteta apenas o DEF-03. Se as expectativas fossem corrigidas, os mesmos inputs mostrariam DEF-02, DEF-03 e DEF-04, mas nunca o DEF-01, porque nenhum candidato testa 20000 g. A suite (a) completa, com 16 casos, deteta os quatro defeitos.
 
 Estas conclusões valem só para este conjunto de 12 candidatos. O conjunto foi preparado pelo docente com erros propositados (AI_PROVENANCE) e não mede a capacidade de nenhum modelo de IA. Não tiramos conclusões gerais sobre a IA nem sobre os humanos. A lição que fica é a do ponto 3: uma expectativa errada que coincide com o defeito produz um PASS enganador, e só um oráculo derivado das regras o apanha.
 
@@ -78,7 +78,8 @@ Usámos o Claude (CP01) e o Claude Code (CP02 a CP06, com os modelos Sonnet 4.6 
 |---|---|
 | Suite humana original congelada (camada a) | `Trabalho_CP6/baseline_humana/` (cópia de `Trabalho_CP2/human_cases.json`, commit `54ec4d3`) |
 | Charter | `Trabalho_CP1/CP1.md` |
-| Workbook | `Trabalho_CP6/TestResults_T08_CP06.xlsx` · template alargado e CSV em `Trabalho_CP6/csv_import/` |
+| Workbook principal (template do docente alargado e preenchido) | `Trabalho_CP6/TestResults_T08_CP06_template.xlsx` |
+| Workbook detalhado de apoio (11 colunas em Executions) | `Trabalho_CP6/TestResults_T08_CP06.xlsx` · CSV em `Trabalho_CP6/csv_import/layout_professor/` |
 | Execução CP05 (humana, IA, final) | `Trabalho_CP5/runs/RUN-CP5-20261122-212810/` (inclui `t6_comparacao.md` e `reproducoes_isoladas.txt`) |
 | Desenho e validação F-31..F-49 | `Trabalho_CP6/gap_cases_cp6*.json` · `validacao_gap_cases.md` · `evidence/sha256_desenho_congelado.txt` |
 | Execução CP06 | `Trabalho_CP6/runs/RUN-CP6-20261205-183401/` |

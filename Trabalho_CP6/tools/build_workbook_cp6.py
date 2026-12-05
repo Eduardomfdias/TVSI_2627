@@ -142,6 +142,20 @@ def main():
                 sr.cell(i, 5, sug)
             sr.cell(i, 6, out + " (CP06: reescrito só com o texto das BR; versão anterior no workbook CP05)")
 
+    # ---------- Executions RUN-CP5: operador e validadores confirmados pelo grupo em 05-12-2026 ----------
+    CP5_TESTER = ("Rui Carneiro (Exec: sessão Claude Code; Val: Eduardo Dias, Érica Moreira, Beatriz Barbosa) "
+                  "— confirmado pelo grupo em 05-12-2026")
+    n_cp5 = 0
+    for i in range(5, ex.max_row + 1):
+        if str(ex.cell(i, 1).value).startswith("RUN-CP5-20261122-212810/") and str(ex.cell(i, 10).value).startswith("A confirmar"):
+            ex.cell(i, 10, CP5_TESTER)
+            n_cp5 += 1
+    assert n_cp5 == 59, n_cp5
+    for i in range(5, de.max_row + 1):
+        v = de.cell(i, 9).value
+        if isinstance(v, str) and "(tester: a confirmar)" in v:
+            de.cell(i, 9, v.replace("(tester: a confirmar)", "(tester: Rui Carneiro, confirmado em 05-12-2026)"))
+
     # ---------- Executions ----------
     req_by_test = {}
     for i in range(5, ex.max_row + 1):
@@ -236,6 +250,9 @@ def main():
              "(controlos de processo executados em Python 3.12.16, RUN-CP6). R08 continua verificado documentalmente (folha Technique, AI_DISCLOSURE).")
 
     # ---------- Technique ----------
+    assert te.cell(55, 1).value is None and str(te.cell(54, 1).value).startswith("Limite")
+    te.cell(55, 1, "Nota CP06: na T6, \"duplicados\" conta apenas duplicados dentro da suite IA (AI-10 = AI-01). "
+                   "A sobreposição com casos humanos é motivo de rejeição na revisão e não entra nessa métrica.")
     rr = last_row(te, start=57) + 1
     for col, v in enumerate(["F-48 / F-49 (12500 / 15000, REMOTE, express)", "BR-04", "-", '{"status": "UNAVAILABLE", "fee": null}',
                              "Acrescenta (caracterização neutra)", "Pontos interiores escolhidos só pela BR-04 (não múltiplos de 10000), "

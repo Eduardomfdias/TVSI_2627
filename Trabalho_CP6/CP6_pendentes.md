@@ -8,11 +8,10 @@ Os responsáveis seguem os papéis do charter e o plano do CP05. Podem ser troca
 |---|---|---|---|---|
 | 1 | Rever o rascunho do relatório depois do feedback de 9/12 | Eduardo Dias (coordena; todos reveem a sua secção) | 13/12 | Comentários do docente tratados um a um; corpo com 4–6 páginas; números iguais aos da secção 3 deste ficheiro |
 | 2 | Reprodução cruzada noutra máquina | Érica Moreira | 12/12 | `demo.sh` e as suites `final_cases` e `gap_cases_cp6` executadas noutra máquina em Python 3.10+, num run novo (`RUN-CP6X-…`) com ENVIRONMENT, SHA-256 e exit codes; resultados iguais caso a caso ou diferenças explicadas |
-| 3 | Fechar o workbook | Beatriz Barbosa | 13/12 | Excel aberto, recalculado e com a tabela Coverage igual a `evidence/coverage_valores_esperados.txt`; sem erros de fórmula; se for usado o Excel do professor: CSV de `csv_import/layout_professor/` importados em `TestResults_T08_Template_alargado.xlsx` (ver `csv_import/LEIA-ME.md`) |
+| 3 | Confirmar o workbook principal no Excel | Beatriz Barbosa | 13/12 | Abrir `TestResults_T08_CP06_template.xlsx` no Excel, carregar em Fórmulas > Calcular agora e confirmar que a tabela R01–R08 da Coverage é igual a `evidence/coverage_valores_esperados.txt` (24/24, 25/25, 17/17, 12/12, 7/7, 5/5, 5/5, 0/0), sem erros de fórmula |
 | 4 | Guião da apresentação de 15 min | Todos (Eduardo, Rui, Érica e Beatriz) | 15/12 | Diapositivos com a sequência T08 do `DEMO.md`; cada membro reproduz e explica o seu caso sem ajuda; ensaio cronometrado ≤ 15 min |
 | 5 | Rever a secção 7 (contribuições) e a matriz do `AI_DISCLOSURE.md` | Cada membro sobre a sua linha; consolida Rui Carneiro | 13/12 | Cada membro confirma por escrito que a sua linha está correta |
-| 6 | Versão Word do relatório, commit e ZIP de entrega | Eduardo Dias | 15/12 | `.docx` gerado a partir do `.md` revisto; branch e commits feitos; ZIP e `.sha256` gerados e testados; `diff -rq` da baseline só com os 2 `.results.json` |
-| 7 | Registar no Git que o desenho F-31..F-49 foi commitado em `main` (`6f82aab`) e não num branch `cp06` | Eduardo Dias | 13/12 | Nota no README ou na mensagem de commit. A ordem desenho → validação → execução já está provada pelo commit e pelos SHA-256 |
+| 6 | Versão Word do relatório, commit e ZIP de entrega | Eduardo Dias | 15/12 | `.docx` gerado a partir do `.md` revisto; commit dos ficheiros CP06 e do `git mv` para `historico/`; ZIP (baseline + Trabalho_CP1..CP6 + README + CLAUDE.md, sem `_nao_mexer` nem `historico/`) e `.sha256` gerados e testados; `diff -rq` da baseline só com os 2 `.results.json` |
 
 ## 2. Nota de correção do erro de âmbito do CP05
 
@@ -24,7 +23,7 @@ O `Relatorio_CP5.md` não foi alterado, porque é histórico já entregue. A cor
 
 ## 3. Verificação de consistência
 
-Feita automaticamente em 05-12-2026 (`evidence/verificacao_consistencia.txt`), comparando o relatório, os `.results.json` e o workbook:
+Feita automaticamente em 05-12-2026 com `tools/verificacao_consistencia.py` (saída em `evidence/verificacao_consistencia.txt`), comparando o relatório, os `.results.json` e os dois workbooks (`TestResults_T08_CP06_template.xlsx`, o principal, e `TestResults_T08_CP06.xlsx`, o de apoio). Operador do RUN-CP5 confirmado pelo grupo: Rui Carneiro; validação dos resultados por Eduardo Dias, Érica Moreira e Beatriz Barbosa (nota datada no `ENVIRONMENT.txt` do CP5):
 
 | Verificação | Relatório | Fonte | Estado |
 |---|---|---|---|
@@ -38,7 +37,7 @@ Feita automaticamente em 05-12-2026 (`evidence/verificacao_consistencia.txt`), c
 | Outputs observados no workbook | iguais aos `.results.json` | idem | OK (0 divergências) |
 | Regressão final CP05 → CP06 | sem divergências | `comparacao_cp5.txt` | OK |
 | Cobertura R01..R08 (24, 25, 17, 12, 7, 5, 5, 0; 95 ligações executadas) | secção 6 | `evidence/coverage_valores_esperados.txt` (simulação das fórmulas) | OK. **Falta confirmar no Excel** (tarefa 3) |
-| Palavras do corpo do relatório | 1677 | `wc -w` entre os marcadores do corpo | Dentro do limite revisto de 1600–2000 (adenda: feedback do docente) |
+| Palavras do corpo do relatório | 1712 | `wc -w` entre os marcadores do corpo | Dentro do limite revisto de 1600–2000 (adenda: feedback do docente) |
 | Baseline do docente | só os 2 `.results.json` diferem | `diff -rq …_nao_mexer …B1.0 -x .DS_Store` | OK (ver secção 4) |
 
 ## 4. Adenda: feedback do docente CP01–CP04 (aplicada no CP06)
@@ -46,20 +45,20 @@ Feita automaticamente em 05-12-2026 (`evidence/verificacao_consistencia.txt`), c
 | Ponto | Onde foi tratado |
 |---|---|
 | Suite humana original congelada como artefacto separado | `baseline_humana/` (cópia de `Trabalho_CP2/human_cases.json`, commit `54ec4d3` de 30/10, anterior a `5f9567e` de 8/11, SHA-256 no README). As camadas (a)/(b)/(c) estão no relatório §3, na coluna "Rules / objective" da folha Test Cases e na DEMO |
-| Relatório mais curto | Corpo com 1677 palavras; tabelas do workbook não repetidas; correções a checkpoints anteriores no Anexo B |
+| Relatório mais curto | Corpo com 1712 palavras; tabelas do workbook não repetidas; correções a checkpoints anteriores no Anexo B |
 | PASS de teste IA não valida o oráculo | Relatório §3 (parágrafo a negrito) e §5; DEMO, bloco final com a frase-chave |
 | Sem hipóteses de causa | Pesquisa nos documentos CP06 sem ocorrências. No workbook, as linhas REV-01..03 da folha Static Review (herdadas do CP02 e que citavam a implementação) foram reescritas só com o texto das BR |
 
-**Ficheiros que não entram no ZIP do CP06 — a decidir pelo grupo: mover para `historico/`** (não foram apagados do Git):
+**Ficheiros de auditoria da raiz:** movidos com `git mv` para `historico/` a 05-12-2026 (decisão do grupo). Ficam no Git e **não entram no ZIP** do CP06:
 
-- `AUDITORIA_FINAL_ENTREGA.md`
-- `AUDITORIA_FINAL_ENTREGA_CP05.md`
-- `FECHO_FINAL_CP04.md`
-- `RELATORIO_AUDITORIA_FINAL_ENTREGA_CP04.md`
-- `Relatorio_Consolidado.md`
-- `relatorio.CP4.md`
+- `historico/AUDITORIA_FINAL_ENTREGA.md`
+- `historico/AUDITORIA_FINAL_ENTREGA_CP05.md`
+- `historico/FECHO_FINAL_CP04.md`
+- `historico/RELATORIO_AUDITORIA_FINAL_ENTREGA_CP04.md`
+- `historico/Relatorio_Consolidado.md`
+- `historico/relatorio.CP4.md`
 
-Responsável pela decisão e pelo ZIP: Eduardo Dias (tarefa 6).
+O `README.md` foi atualizado para apontar para `historico/`. O `MANIFEST_ENTREGA.md` é um registo do CP04 e mantém os caminhos antigos.
 
 ## 5. Verificação final da baseline (05-12-2026)
 

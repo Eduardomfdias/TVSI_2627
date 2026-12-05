@@ -5,3 +5,7 @@ Python: Python 3.12.16
 Comando: /opt/homebrew/bin/python3.12 -E -s run_cases.py <suite>.json (cwd = cópia limpa app/)
 Build: T08-B1.0
 Tester: a confirmar (sessão Claude Code na máquina de Eduardo Dias)
+
+# Nota acrescentada em 2026-12-05 (CP06), sem alterar as linhas acima:
+# Tester confirmado pelo grupo: Rui Carneiro (operador da sessão Claude Code que executou este run).
+# Validação dos resultados: Eduardo Dias, Érica Moreira e Beatriz Barbosa.

@@ -8,6 +8,8 @@ Nenhum script original do CP03, CP04 ou CP05 foi alterado. As versões CP06 são
 | `runner_robustness_cp6.py` | Novo. No CP04 os 5 cenários (`Trabalho_CP4/evidence/runner_robustness_evidence.json`) foram executados sem script arquivado | Reproduz os mesmos 5 cenários (P-ROB-01..05) com `run_cases.py` da cópia do run, como subprocesso, a partir de uma pasta temporária, e regista exit code, stdout e ficheiros criados em `app/`. |
 | `build_workbook_cp6.py` | `Trabalho_CP5/tools/build_workbook.py` | Parte do workbook CP05 e acrescenta F-48/F-49, as execuções RUN-CP6, linhas P-BR05/P-ROB, o suporte novo em Defects e as ligações de Coverage. Ver o cabeçalho do script. |
 | `alargar_template_cp6.py` | Novo | Lê o template do docente (só leitura) e grava `TestResults_T08_Template_alargado.xlsx` com tabelas, validações e fórmulas até à linha 300. Gera também `csv_import/layout_professor/*.csv` no layout do docente e testa a importação simulando as fórmulas de Coverage. |
+| `preencher_template_cp6.py` | Novo | Preenche o template alargado com os CSV de `csv_import/layout_professor/` e grava `TestResults_T08_CP06_template.xlsx` (workbook principal). Confirma que a estrutura e as fórmulas não mudaram e simula a Coverage. |
+| `verificacao_consistencia.py` | Novo | Confere relatório, `.results.json`, os dois workbooks e a cobertura; escreve `evidence/verificacao_consistencia.txt`. |
 | `demo.sh` | Novo | Cria uma cópia limpa de `app/` numa pasta temporária e corre os casos da demonstração um a um. |
 
 `Trabalho_CP4/test_auditor_robustness.py` **não** foi reexecutado. É um meta-teste do auditor de empacotamento do CP04 (`audit_cp4.py`, manifesto e ZIP do CP04) e não testa o runner nem o `quote()`. Não faz parte de P-BR05 nem de P-ROB.

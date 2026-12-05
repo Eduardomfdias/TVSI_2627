@@ -17,6 +17,7 @@ Humano H-01..H-12;12;R01, R02, R03, R04;11;8;0;0 / 0;DEF-01, DEF-02, DEF-03 | DE
 IA AI-01..AI-12;12;R01, R02, R03, R04, R05;11;3;3;1 / 1;DEF-03 | DEF-02, DEF-03, DEF-04
 Humano completo H-01..H-16;16;R01, R02, R03, R04, R05;14;10;0;0 / 0;DEF-01, DEF-02, DEF-03, DEF-04 | DEF-01, DEF-02, DEF-03, DEF-04
 "Limite: o fixture IA é curado pelo docente (AI_PROVENANCE); não permite afirmar superioridade de humanos ou de IA.";;;;;;;
+"Nota CP06: na T6, ""duplicados"" conta apenas duplicados dentro da suite IA (AI-10 = AI-01). A sobreposição com casos humanos é motivo de rejeição na revisão e não entra nessa métrica.";;;;;;;
 "Redundância na suite final (CP05; nenhum caso apagado)";;;;;;;
 F-19 (6000, REMOTE, express);BR-04;-;-;Redundante para DEF-04;"Mesma partição de H-14 (>5000 REMOTE express); acrescenta só um ponto interior";H-14;t6_comparacao.json
 F-30 (8000, REMOTE, express);BR-04;-;-;Redundante para DEF-04;Mesma partição de H-14 e F-19;H-14;-

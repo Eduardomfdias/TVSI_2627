@@ -1,6 +1,10 @@
 # Importar os dados do CP06 no Excel do professor
 
-## Caminho recomendado
+## Estado
+
+A importação já foi feita: o workbook principal é `Trabalho_CP6/TestResults_T08_CP06_template.xlsx` (template alargado preenchido com estes CSV por `tools/preencher_template_cp6.py`). **Falta abri-lo no Excel e carregar em Fórmulas > Calcular agora** para confirmar a Coverage. Os passos abaixo ficam como registo de como foi feito e para repetir se for preciso.
+
+## Como foi feito
 
 1. Abrir `Trabalho_CP6/TestResults_T08_Template_alargado.xlsx`. É uma cópia do template do professor com tabelas, validações, formatação e fórmulas alargadas da linha 84/120 até à 300. O conteúdo do professor fica intacto.
 2. Importar os CSV de `layout_professor/` (separador `;`, UTF-8 com BOM), colando a partir da **linha 5** de cada folha:
@@ -28,4 +32,4 @@ O script `tools/alargar_template_cp6.py` já fez esta importação numa cópia t
 
 ## Outros ficheiros
 
-- `*_completo.csv`, `*_novos_CP06.csv` e `*_novas_CP06.csv` na raiz desta pasta estão no layout do **nosso** workbook (`TestResults_T08_CP06.xlsx`, 11 colunas em Executions). Não servem para colar diretamente no template do professor.
+- `Trabalho_CP6/TestResults_T08_CP06.xlsx` é a versão detalhada de apoio (11 colunas em Executions, gerada por `tools/build_workbook_cp6.py`). É a origem destes CSV.

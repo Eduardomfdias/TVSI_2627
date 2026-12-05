@@ -1,19 +1,32 @@
-OK  humana (CP5): results.json=17/11/6 relatório=(17, 11, 6) FAIL=['H-03', 'H-07', 'H-10', 'H-12', 'H-13', 'H-14']
-OK  IA (CP5): results.json=12/10/2 relatório=(12, 10, 2) FAIL=['AI-09', 'AI-12']
-OK  final (CP6): results.json=30/20/10 relatório=(30, 20, 10) FAIL=['H-03', 'H-07', 'H-10', 'H-12', 'H-13', 'H-14', 'F-18', 'F-19', 'F-29', 'F-30']
-OK  lacunas (CP6): results.json=19/10/9 relatório=(19, 10, 9) FAIL=['F-36', 'F-37', 'F-38', 'F-39', 'F-40', 'F-41', 'F-42', 'F-43', 'F-46']
-OK  controlos: 9 PASS no relatório, json= 9
-workbook Executions RUN-CP6: 58 {('gap_cases_cp6', 'PASS'): 10, ('gap_cases_cp6', 'FAIL'): 9, ('final_cases', 'PASS'): 20, ('final_cases', 'FAIL'): 10, ('process', 'PASS'): 9}
-OK  workbook coincide com results.json
-OK  outputs observados no workbook = results.json; divergências: nenhuma
-OK  cobertura relatório ⊂ simulação: R01 | 24 | 24
-OK  cobertura relatório ⊂ simulação: R02 | 25 | 25
-OK  cobertura relatório ⊂ simulação: R03 | 17 | 17
-OK  cobertura relatório ⊂ simulação: R04 | 12 | 12
-OK  cobertura relatório ⊂ simulação: R05 | 7 | 7
-OK  cobertura relatório ⊂ simulação: R06 | 5 | 5
-OK  cobertura relatório ⊂ simulação: R07 | 5 | 5
-OK  cobertura relatório ⊂ simulação: R08 | 0 | 0
-OK  cobertura relatório ⊂ simulação: desenhadas: 95
+Verificação de consistência CP06 (tools/verificacao_consistencia.py)
+
+OK  humana (a) H-01..H-16 (CP5): results.json=(16, 10, 6) esperado/relatório=(16, 10, 6)
+OK  humana + H-ENV (CP5): results.json=(17, 11, 6) esperado/relatório=(17, 11, 6)
+OK  IA original (CP5): results.json=(12, 10, 2) esperado/relatório=(12, 10, 2)
+OK  final (CP6): results.json=(30, 20, 10) esperado/relatório=(30, 20, 10)
+OK  lacunas F-31..F-49 (CP6): results.json=(19, 10, 9) esperado/relatório=(19, 10, 9)
+OK  controlos P-BR05/P-ROB: 9/9 PASS
+OK  TestResults_T08_CP06.xlsx: 58 execuções RUN-CP6 com veredictos iguais aos results.json ({('gap_cases_cp6', 'PASS'): 10, ('gap_cases_cp6', 'FAIL'): 9, ('final_cases', 'PASS'): 20, ('final_cases', 'FAIL'): 10, ('process', 'PASS'): 9})
+OK  TestResults_T08_CP06.xlsx: outputs observados = results.json (divergências: nenhuma)
+OK  TestResults_T08_CP06.xlsx: total de execuções = 185 (esperado 185)
+OK  TestResults_T08_CP06_template.xlsx: 58 execuções RUN-CP6 com veredictos iguais aos results.json ({('gap_cases_cp6', 'PASS'): 10, ('gap_cases_cp6', 'FAIL'): 9, ('final_cases', 'PASS'): 20, ('final_cases', 'FAIL'): 10, ('process', 'PASS'): 9})
+OK  TestResults_T08_CP06_template.xlsx: outputs observados = results.json (divergências: nenhuma)
+OK  TestResults_T08_CP06_template.xlsx: total de execuções = 185 (esperado 185)
+OK  cobertura do relatório (§6) presente na simulação: R01 | 24 | 24
+OK  cobertura do relatório (§6) presente na simulação: R02 | 25 | 25
+OK  cobertura do relatório (§6) presente na simulação: R03 | 17 | 17
+OK  cobertura do relatório (§6) presente na simulação: R04 | 12 | 12
+OK  cobertura do relatório (§6) presente na simulação: R05 | 7 | 7
+OK  cobertura do relatório (§6) presente na simulação: R06 | 5 | 5
+OK  cobertura do relatório (§6) presente na simulação: R07 | 5 | 5
+OK  cobertura do relatório (§6) presente na simulação: R08 | 0 | 0
+OK  cobertura do relatório (§6) presente na simulação: desenhadas: 95
+OK  palavras no corpo do relatório: 1712 (limite 1600–2000)
+OK  relatório contém '10 PASS e 6 FAIL'
+OK  relatório contém '10 PASS e 2 FAIL'
+OK  relatório contém '20 PASS e 10 FAIL'
+OK  relatório contém '10 PASS e 9 FAIL'
+OK  relatório contém '95 ligações'
+OK  relatório sem hipóteses de causa no código
 
 RESULTADO GLOBAL: CONSISTENTE
