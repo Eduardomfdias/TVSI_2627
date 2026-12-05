@@ -104,6 +104,44 @@ def main():
             tc.cell(r, k, v)
         r += 1
 
+    # ---------- Test Cases: camada de origem (feedback do docente CP02–CP04) ----------
+    def camada(tid):
+        if tid == "H-ENV":
+            return "[Verificação de ambiente; fora da suite desenhada]"
+        if re.fullmatch(r"H-(0[1-9]|1[0-6])", tid):
+            return "[Camada (a): suite humana original congelada, commit 54ec4d3, 30/10/2026]"
+        if re.fullmatch(r"F-(1[7-9]|2\d|30)", tid):
+            return "[Camada (b): adição pós-revisão IA, CP03/CP04]"
+        if re.fullmatch(r"F-(3\d|4\d)", tid):
+            return "[Camada (c): caso de lacuna, CP05/CP06]"
+        if tid.startswith("P-"):
+            return "[Controlo de processo, CP06]"
+        return ""
+    for i in range(5, tc.max_row + 1):
+        tid = tc.cell(i, 1).value
+        if tid and camada(tid) and not str(tc.cell(i, 3).value or "").startswith("["):
+            tc.cell(i, 3, f"{camada(tid)} {tc.cell(i, 3).value or ''}".strip())
+
+    # ---------- Static Review: desfecho só pelo texto das BR (sem referências à implementação) ----------
+    sr = wb["Static Review"]
+    rev = {
+        "REV-01": ("Tratar booleanos como tipo inválido para weight, conforme 'excluding booleans'.",
+                   "Resolvido pelo texto de BR-01 ('excluding booleans'): True/False → INVALID / null. Testado por H-15. / Eduardo Dias"),
+        "REV-02": ("Aceitar em express apenas valores booleanos, conforme 'actual boolean' e 'no trimming/coercion'.",
+                   "Resolvido pelo texto de BR-01 ('actual boolean'; 'no trimming/coercion'): 1 ou \"False\" → INVALID / null. Testado por F-20 e F-27. / Rui Carneiro"),
+        "REV-03": (None,
+                   "Resolvido pelo texto de BR-04 ('At exactly 5000 it is available'): 5000 disponível, 5001 indisponível. Testado por H-13 e H-14. / Érica Moreira"),
+        "REV-04": (None,
+                   "Resolvido pelo texto de BR-05 (validação antes de disponibilidade): 25000 REMOTE express → INVALID. Testado por F-21 e F-44. / Beatriz Barbosa"),
+    }
+    for i in range(5, sr.max_row + 1):
+        k = sr.cell(i, 1).value
+        if k in rev:
+            sug, out = rev[k]
+            if sug:
+                sr.cell(i, 5, sug)
+            sr.cell(i, 6, out + " (CP06: reescrito só com o texto das BR; versão anterior no workbook CP05)")
+
     # ---------- Executions ----------
     req_by_test = {}
     for i in range(5, ex.max_row + 1):

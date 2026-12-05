@@ -25,7 +25,7 @@ echo '[{"id":"H-07","input":{"weight":20000,"zone":"LOCAL","express":false},"exp
 
 ## Sequência T08 a mostrar (Eduardo abre, 1–2 min)
 
-1. **Suite humana congelada primeiro.** Os 16 casos H-01..H-16 foram desenhados a partir das BR e congelados no CP02, antes de abrirmos `ai_candidates.json`.
+1. **Suite humana congelada primeiro, mostrada como artefacto separado.** Abrir `Trabalho_CP6/baseline_humana/README.md`: H-01..H-16, commit `54ec4d3` (30/10), anterior à revisão IA (`5f9567e`, 8/11), sem alterações desde então. Dizer sempre as três camadas: **(a)** suite humana original H-01..H-16; **(b)** adições pós-revisão IA F-17..F-30; **(c)** casos de lacuna F-31..F-49. O H-ENV é só a verificação de ambiente. Os casos da demo H-03, H-07, H-10 e H-14 são todos da camada (a).
 2. **Revisão dos candidatos IA.** Os 12 candidatos foram tratados como afirmações a verificar: 2 aceites, 1 revisto e 9 rejeitados. O AI-05 e o AI-06 dão **falsos PASS**, porque a expectativa errada coincide com o defeito. O AI-09 tem uma **expectativa errada** e falha pela razão errada (ver Érica e o bloco final).
 3. **Comparação de suites com o mesmo tamanho** (12 contra 12). A suite humana cobre 8 de 10 fronteiras, não tem expectativas erradas e deteta DEF-01, DEF-02 e DEF-03. A suite IA cobre 3 fronteiras, tem 3 expectativas erradas e, com as expectativas originais, só deteta o DEF-03. Esta conclusão vale apenas para este material curado (AI_PROVENANCE).
 
@@ -107,7 +107,11 @@ Frases a saber dizer:
 
 ## Bloco final (todos, 1 min) — falsos PASS
 
-Mostrar os resultados do script para AI-05 e AI-06: **PASS** com exit code 0, embora as BR deem 9 € e 5 €. A mensagem é: um PASS contra uma expectativa errada não é evidência de correção (BR-07).
+Mostrar os resultados do script para AI-05 e AI-06: **PASS** com exit code 0, embora as BR deem 9 € e 5 €.
+
+Frase-chave (dita por todos, é o ponto central da T08): **"Um PASS de um teste gerado pela IA não valida o oráculo. O AI-05 e o AI-06 passam porque a expectativa errada coincide com o defeito (DATA-01 e DATA-02). Só a expectativa derivada das BR mostra o problema."** (BR-07: "A match to a WRONG expected value is not evidence of correctness".)
+
+Isto vale só para estes 12 candidatos, que foram curados pelo docente. Não tiramos nenhuma conclusão sobre a capacidade da IA em geral.
 
 ## Perguntas prováveis
 

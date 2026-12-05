@@ -20,7 +20,7 @@ O plano do CP05 (Relatorio_CP5.md, tabela 7) tinha como **P0** "Resolver os quat
 
 No CP06, `shipping.py` e `run_cases.py` não foram alterados: o SHA-256 é igual antes e depois do RUN-CP6. Os quatro defeitos continuam abertos e reproduzíveis. O sucesso do trabalho mede-se pela qualidade do desenho (partições, fronteiras, oráculo independente e revisão crítica da IA), das evidências (runs com ID único, ambiente, hashes e reproduções) e dos relatórios, e não pelo número de PASS. Um exit code 1 é o resultado esperado quando a suite deteta defeitos reais.
 
-O `Relatorio_CP5.md` não foi alterado, porque é histórico já entregue. A correção fica registada aqui e no relatório final (secções 1 e 4).
+O `Relatorio_CP5.md` não foi alterado, porque é histórico já entregue. A correção fica registada aqui e no Anexo B do relatório final.
 
 ## 3. Verificação de consistência
 
@@ -30,6 +30,7 @@ Feita automaticamente em 05-12-2026 (`evidence/verificacao_consistencia.txt`), c
 |---|---|---|---|
 | Humana | 17 / 11 PASS / 6 FAIL | `human_cases_cp4.RUN-CP5-20261122-212810.results.json` | OK |
 | IA original | 12 / 10 / 2 | `ai_candidates.RUN-CP5-20261122-212810.results.json` | OK |
+| Suite humana original (a) H-01..H-16 | 16 / 10 / 6 | `human_cases_cp4.RUN-CP5-20261122-212810.results.json` sem H-ENV | OK |
 | Final | 30 / 20 / 10 | `final_cases.RUN-CP6-20261205-183401.results.json` | OK |
 | Lacunas F-31..F-49 | 19 / 10 / 9 | `gap_cases_cp6.RUN-CP6-20261205-183401.results.json` | OK |
 | Controlos P-BR05 e P-ROB | 9 PASS | `process/*.json` | OK |
@@ -37,9 +38,29 @@ Feita automaticamente em 05-12-2026 (`evidence/verificacao_consistencia.txt`), c
 | Outputs observados no workbook | iguais aos `.results.json` | idem | OK (0 divergências) |
 | Regressão final CP05 → CP06 | sem divergências | `comparacao_cp5.txt` | OK |
 | Cobertura R01..R08 (24, 25, 17, 12, 7, 5, 5, 0; 95 ligações executadas) | secção 6 | `evidence/coverage_valores_esperados.txt` (simulação das fórmulas) | OK. **Falta confirmar no Excel** (tarefa 3) |
-| Palavras do corpo do relatório | 2299 (2198 sem tabelas) | `wc -w` entre os marcadores do corpo | Dentro do intervalo 2000–2600 |
+| Palavras do corpo do relatório | 1677 | `wc -w` entre os marcadores do corpo | Dentro do limite revisto de 1600–2000 (adenda: feedback do docente) |
 | Baseline do docente | só os 2 `.results.json` diferem | `diff -rq …_nao_mexer …B1.0 -x .DS_Store` | OK (ver secção 4) |
 
-## 4. Verificação final da baseline (05-12-2026)
+## 4. Adenda: feedback do docente CP01–CP04 (aplicada no CP06)
+
+| Ponto | Onde foi tratado |
+|---|---|
+| Suite humana original congelada como artefacto separado | `baseline_humana/` (cópia de `Trabalho_CP2/human_cases.json`, commit `54ec4d3` de 30/10, anterior a `5f9567e` de 8/11, SHA-256 no README). As camadas (a)/(b)/(c) estão no relatório §3, na coluna "Rules / objective" da folha Test Cases e na DEMO |
+| Relatório mais curto | Corpo com 1677 palavras; tabelas do workbook não repetidas; correções a checkpoints anteriores no Anexo B |
+| PASS de teste IA não valida o oráculo | Relatório §3 (parágrafo a negrito) e §5; DEMO, bloco final com a frase-chave |
+| Sem hipóteses de causa | Pesquisa nos documentos CP06 sem ocorrências. No workbook, as linhas REV-01..03 da folha Static Review (herdadas do CP02 e que citavam a implementação) foram reescritas só com o texto das BR |
+
+**Ficheiros que não entram no ZIP do CP06 — a decidir pelo grupo: mover para `historico/`** (não foram apagados do Git):
+
+- `AUDITORIA_FINAL_ENTREGA.md`
+- `AUDITORIA_FINAL_ENTREGA_CP05.md`
+- `FECHO_FINAL_CP04.md`
+- `RELATORIO_AUDITORIA_FINAL_ENTREGA_CP04.md`
+- `Relatorio_Consolidado.md`
+- `relatorio.CP4.md`
+
+Responsável pela decisão e pelo ZIP: Eduardo Dias (tarefa 6).
+
+## 5. Verificação final da baseline (05-12-2026)
 
 Ver `evidence/diff_baseline_final.txt`.
