@@ -1,0 +1,22 @@
+Classificação black-box dos FAIL de gap_cases_cp6 — RUN-CP6-20261205-183401
+Critério: só sintoma observado (input/output) face ao oráculo das BR; sem consulta do código.
+
+F-31 PASS input={"weight": null, "zone": "LOCAL", "express": false} esperado={"status": "INVALID", "fee": null} observado={"status": "INVALID", "fee": null} -> -
+F-32 PASS input={"weight": "500", "zone": "LOCAL", "express": false} esperado={"status": "INVALID", "fee": null} observado={"status": "INVALID", "fee": null} -> -
+F-33 PASS input={"weight": 500, "zone": null, "express": false} esperado={"status": "INVALID", "fee": null} observado={"status": "INVALID", "fee": null} -> -
+F-34 PASS input={"weight": 500, "zone": "", "express": false} esperado={"status": "INVALID", "fee": null} observado={"status": "INVALID", "fee": null} -> -
+F-35 PASS input={"weight": 500, "zone": "LOCAL", "express": null} esperado={"status": "INVALID", "fee": null} observado={"status": "INVALID", "fee": null} -> -
+F-36 FAIL input={"weight": 1000, "zone": "REMOTE", "express": false} esperado={"status": "OK", "fee": 9} observado={"status": "OK", "fee": 4} -> DEF-03
+F-37 FAIL input={"weight": 1001, "zone": "REMOTE", "express": false} esperado={"status": "OK", "fee": 12} observado={"status": "OK", "fee": 4} -> DEF-03
+F-38 FAIL input={"weight": 5000, "zone": "REMOTE", "express": false} esperado={"status": "OK", "fee": 12} observado={"status": "OK", "fee": 4} -> DEF-03
+F-39 FAIL input={"weight": 5001, "zone": "REMOTE", "express": false} esperado={"status": "OK", "fee": 16} observado={"status": "OK", "fee": 4} -> DEF-03
+F-40 FAIL input={"weight": 20000, "zone": "REMOTE", "express": false} esperado={"status": "OK", "fee": 16} observado={"status": "INVALID", "fee": null} -> DEF-01
+F-41 FAIL input={"weight": 1000, "zone": "REMOTE", "express": true} esperado={"status": "OK", "fee": 15} observado={"status": "OK", "fee": 10} -> DEF-03
+F-42 FAIL input={"weight": 1001, "zone": "REMOTE", "express": true} esperado={"status": "OK", "fee": 18} observado={"status": "OK", "fee": 10} -> DEF-03
+F-43 FAIL input={"weight": 20000, "zone": "REMOTE", "express": true} esperado={"status": "UNAVAILABLE", "fee": null} observado={"status": "INVALID", "fee": null} -> DEF-01
+F-44 PASS input={"weight": 0, "zone": "REMOTE", "express": true} esperado={"status": "INVALID", "fee": null} observado={"status": "INVALID", "fee": null} -> -
+F-45 PASS input={"weight": 19999, "zone": "LOCAL", "express": false} esperado={"status": "OK", "fee": 12} observado={"status": "OK", "fee": 12} -> -
+F-46 FAIL input={"weight": 10000, "zone": "REMOTE", "express": true} esperado={"status": "UNAVAILABLE", "fee": null} observado={"status": "OK", "fee": 10} -> DEF-04
+F-47 PASS input={"weight": 10001, "zone": "REMOTE", "express": true} esperado={"status": "UNAVAILABLE", "fee": null} observado={"status": "UNAVAILABLE", "fee": null} -> -
+F-48 PASS input={"weight": 12500, "zone": "REMOTE", "express": true} esperado={"status": "UNAVAILABLE", "fee": null} observado={"status": "UNAVAILABLE", "fee": null} -> -
+F-49 PASS input={"weight": 15000, "zone": "REMOTE", "express": true} esperado={"status": "UNAVAILABLE", "fee": null} observado={"status": "UNAVAILABLE", "fee": null} -> -

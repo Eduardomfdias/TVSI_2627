@@ -1,0 +1,2 @@
+BR-05 Multi-Property Verification finished with verdict: PASS
+Results written to: /Users/edias/TVSI_2627/Trabalho_CP6/runs/RUN-CP6-20261205-183401/process/br05_independence.RUN-CP6-20261205-183401.json

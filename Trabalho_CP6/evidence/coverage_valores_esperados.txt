@@ -1,0 +1,18 @@
+Valores que a folha Coverage deve mostrar após recálculo (simulação literal das fórmulas em Python, CP06):
+Requirement | Designed | Executed | Not executed
+R01 | 24 | 24 | 0
+R02 | 25 | 25 | 0
+R03 | 17 | 17 | 0
+R04 | 12 | 12 | 0
+R05 | 7 | 7 | 0
+R06 | 5 | 5 | 0
+R07 | 5 | 5 | 0
+R08 | 0 | 0 | 0
+Ligações 'Check IDs / duplicate': nenhuma
+
+Total de ligações desenhadas: 95
+Total de ligações executadas: 95
+Total de ligações não executadas: 0
+
+Nota: não há LibreOffice nesta máquina; os valores calculados pelo Excel devem ser confirmados ao abrir o ficheiro
+(Fórmulas > Calcular agora) e comparados com esta tabela.

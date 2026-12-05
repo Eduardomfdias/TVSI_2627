@@ -1,0 +1,5 @@
+30c30,31
+< app_dir = pathlib.Path(__file__).resolve().parent.parent / "TVSI_T08_Students_B1.0" / "app"
+---
+> # CP06: app_dir passa a ser a cópia do run (argv[2]), nunca a baseline
+> app_dir = pathlib.Path(sys.argv[2]).resolve() if len(sys.argv) > 2 else pathlib.Path(__file__).resolve().parent.parent / "TVSI_T08_Students_B1.0" / "app"

@@ -1,0 +1,53 @@
+Cópia limpa em: /var/folders/36/8sjbwsxs0gd6823_mzrgxz2r0000gn/T//t08_demo.zsJcdW
+Python: Python 3.12.16 · SHA-256 shipping.py: 693d5db56573
+
+=== Eduardo — H-07 — DEF-01 (BR-01, BR-02): 12 €
+input:    {"weight": 20000, "zone": "LOCAL", "express": false}
+esperado: {"status": "OK", "fee": 12}
+observado: {"status": "INVALID", "fee": null} | veredicto: FAIL
+exit code do runner: 1
+
+=== Rui — H-03 — DEF-02 (BR-02): 5 €
+input:    {"weight": 1000, "zone": "LOCAL", "express": false}
+esperado: {"status": "OK", "fee": 5}
+observado: {"status": "OK", "fee": 8} | veredicto: FAIL
+exit code do runner: 1
+
+=== Beatriz — H-10 — DEF-03 (BR-02, BR-03): 5 € + 4 € = 9 €
+input:    {"weight": 500, "zone": "REMOTE", "express": false}
+esperado: {"status": "OK", "fee": 9}
+observado: {"status": "OK", "fee": 4} | veredicto: FAIL
+exit code do runner: 1
+
+=== Érica — H-14 — DEF-04 (BR-04, BR-05)
+input:    {"weight": 5001, "zone": "REMOTE", "express": true}
+esperado: {"status": "UNAVAILABLE", "fee": null}
+observado: {"status": "OK", "fee": 10} | veredicto: FAIL
+exit code do runner: 1
+
+=== Érica — AI-09 (expectativa da IA) — DATA-03: expectativa errada da IA
+input:    {"weight": 6000, "zone": "REMOTE", "express": true}
+esperado: {"status": "OK", "fee": 22}
+observado: {"status": "OK", "fee": 10} | veredicto: FAIL
+exit code do runner: 1
+
+=== Érica — F-19 (AI-09 revisto) — DEF-04 com o oráculo das BR
+input:    {"weight": 6000, "zone": "REMOTE", "express": true}
+esperado: {"status": "UNAVAILABLE", "fee": null}
+observado: {"status": "OK", "fee": 10} | veredicto: FAIL
+exit code do runner: 1
+
+=== Sequência T08: candidatos IA com falso PASS (expectativas da IA, não do grupo)
+=== Todos — AI-05 (expectativa da IA) — DATA-01: PASS enganador; BR dá 5 € + 4 € = 9 €
+input:    {"weight": 500, "zone": "REMOTE", "express": false}
+esperado: {"status": "OK", "fee": 4}
+observado: {"status": "OK", "fee": 4} | veredicto: PASS
+exit code do runner: 0
+
+=== Todos — AI-06 (expectativa da IA) — DATA-02: PASS enganador; BR dá 5 €
+input:    {"weight": 1000, "zone": "LOCAL", "express": false}
+esperado: {"status": "OK", "fee": 8}
+observado: {"status": "OK", "fee": 8} | veredicto: PASS
+exit code do runner: 0
+
+Ficheiros desta demo (pode apagar-se): /var/folders/36/8sjbwsxs0gd6823_mzrgxz2r0000gn/T//t08_demo.zsJcdW

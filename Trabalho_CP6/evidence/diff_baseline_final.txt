@@ -1,0 +1,4 @@
+$ diff -rq TVSI_T08_Students_B1.0_nao_mexer TVSI_T08_Students_B1.0 -x .DS_Store   (2026-12-05T18:43:24Z)
+Only in TVSI_T08_Students_B1.0/app: ai_candidates.results.json
+Only in TVSI_T08_Students_B1.0/app: human_cases.results.json
+exit=1
