@@ -142,9 +142,9 @@ def main():
                 sr.cell(i, 5, sug)
             sr.cell(i, 6, out + " (CP06: reescrito só com o texto das BR; versão anterior no workbook CP05)")
 
-    # ---------- Executions RUN-CP5: operador e validadores confirmados pelo grupo em 05-12-2026 ----------
-    CP5_TESTER = ("Rui Carneiro (Exec: sessão Claude Code; Val: Eduardo Dias, Érica Moreira, Beatriz Barbosa) "
-                  "— confirmado pelo grupo em 05-12-2026")
+    # ---------- Executions RUN-CP5: operador confirmado a 06-12-2026 (coerente com o workbook entregue no CP05) ----------
+    CP5_TESTER = ("Eduardo Dias (Exec: sessão Claude Code na sua máquina; Val: Eduardo Dias, Érica Moreira, Beatriz Barbosa) "
+                  "— confirmado em 06-12-2026, igual ao workbook entregue no CP05")
     n_cp5 = 0
     for i in range(5, ex.max_row + 1):
         if str(ex.cell(i, 1).value).startswith("RUN-CP5-20261122-212810/") and str(ex.cell(i, 10).value).startswith("A confirmar"):
@@ -154,7 +154,7 @@ def main():
     for i in range(5, de.max_row + 1):
         v = de.cell(i, 9).value
         if isinstance(v, str) and "(tester: a confirmar)" in v:
-            de.cell(i, 9, v.replace("(tester: a confirmar)", "(tester: Rui Carneiro, confirmado em 05-12-2026)"))
+            de.cell(i, 9, v.replace("(tester: a confirmar)", "(tester: Eduardo Dias, confirmado em 06-12-2026)"))
 
     # ---------- Executions ----------
     req_by_test = {}

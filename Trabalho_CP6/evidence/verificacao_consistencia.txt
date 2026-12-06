@@ -21,7 +21,7 @@ OK  cobertura do relatório (§6) presente na simulação: R06 | 5 | 5
 OK  cobertura do relatório (§6) presente na simulação: R07 | 5 | 5
 OK  cobertura do relatório (§6) presente na simulação: R08 | 0 | 0
 OK  cobertura do relatório (§6) presente na simulação: desenhadas: 95
-OK  palavras no corpo do relatório: 1712 (limite 1600–2000)
+OK  palavras no corpo do relatório: 1715 (limite 1600–2000)
 OK  relatório contém '10 PASS e 6 FAIL'
 OK  relatório contém '10 PASS e 2 FAIL'
 OK  relatório contém '20 PASS e 10 FAIL'
