@@ -12,6 +12,7 @@ Os responsáveis seguem os papéis do charter e o plano do CP05. Podem ser troca
 | 4 | Guião da apresentação de 15 min | Todos (Eduardo, Rui, Érica e Beatriz) | 15/12 | Diapositivos com a sequência T08 do `DEMO.md`; cada membro reproduz e explica o seu caso sem ajuda; ensaio cronometrado ≤ 15 min |
 | 5 | Rever a secção 7 (contribuições) e a matriz do `AI_DISCLOSURE.md` | Cada membro sobre a sua linha; consolida Rui Carneiro | 13/12 | Cada membro confirma por escrito que a sua linha está correta |
 | 6 | Versão Word do relatório, commit e ZIP de entrega | Eduardo Dias | 15/12 | `.docx` gerado a partir do `.md` revisto; commit dos ficheiros CP06 e do `git mv` para `historico/`; ZIP (baseline + Trabalho_CP1..CP6 + README + CLAUDE.md, sem `_nao_mexer` nem `historico/`) e `.sha256` gerados e testados; `diff -rq` da baseline só com os 2 `.results.json` |
+| 7 | Resolver quem foi o tester do RUN-CP5-20261122-212810 | Eduardo Dias (com o Rui) | 9/12 | O workbook entregue no CP05 (`Trabalho_CP5/entregue/`) diz Eduardo Dias; a nota de 05-12 no `ENVIRONMENT.txt` diz Rui Carneiro. Registar a resposta como nova nota datada no `ENVIRONMENT.txt`, corrigir o `AI_DISCLOSURE.md` e as linhas RUN-CP5 dos workbooks CP06; se for Rui, explicar a correção face ao CP05 entregue |
 
 ## 2. Nota de correção do erro de âmbito do CP05
 
@@ -23,7 +24,7 @@ O `Relatorio_CP5.md` não foi alterado, porque é histórico já entregue. A cor
 
 ## 3. Verificação de consistência
 
-Feita automaticamente em 05-12-2026 com `tools/verificacao_consistencia.py` (saída em `evidence/verificacao_consistencia.txt`), comparando o relatório, os `.results.json` e os dois workbooks (`TestResults_T08_CP06_template.xlsx`, o principal, e `TestResults_T08_CP06.xlsx`, o de apoio). Operador do RUN-CP5 confirmado pelo grupo: Rui Carneiro; validação dos resultados por Eduardo Dias, Érica Moreira e Beatriz Barbosa (nota datada no `ENVIRONMENT.txt` do CP5):
+Feita automaticamente em 05-12-2026 com `tools/verificacao_consistencia.py` (saída em `evidence/verificacao_consistencia.txt`), comparando o relatório, os `.results.json` e os dois workbooks (`TestResults_T08_CP06_template.xlsx`, o principal, e `TestResults_T08_CP06.xlsx`, o de apoio). Operador do RUN-CP5: **por confirmar** (tarefa 7: o CP05 entregue diz Eduardo Dias, a nota de 05-12 diz Rui Carneiro); validação dos resultados por Eduardo Dias, Érica Moreira e Beatriz Barbosa:
 
 | Verificação | Relatório | Fonte | Estado |
 |---|---|---|---|
