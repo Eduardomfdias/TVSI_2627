@@ -1,17 +1,31 @@
-# MANIFESTO DE ENTREGA (PRÉ-FECHO) — CP06
+# MANIFESTO DE ENTREGA (PRÉ-FECHO / NÃO DEFINITIVO) — CP06
 ## Projeto TVSI 2026/27 — T08 — Grupo 5
 
 - **Projeto:** TVSI 2026/27 — Universidade do Minho (Tecnologias e Verificação de Sistemas de Informação)
 - **Trabalho:** T08 — Desenho de Testes com Assistência de IA (Build `T08-B1.0`)
 - **Grupo e autores:** Grupo 5 — Eduardo Dias (`pg61456`), Rui Carneiro (`pg63791`), Érica Moreira (`pg65641`), Beatriz Barbosa (`pg63744`)
-- **Commit base de origem:** `29d459122ec933fc76150952feafd2c75a57f109` (`main`), acrescido das correções documentais locais auditadas em `Trabalho_CP6/evidence/RELATORIO_CORRECOES_CP06.md` (ainda não commitadas por aguardar autorização)
-- **Data de geração:** 2026-12-06
-- **Estado do pacote ZIP definitivo:** **NÃO GERADO (bloqueado por pendências humanas obrigatórias)** — ver Secção 3 abaixo e `Trabalho_CP6/CP6_pendentes.md`.
-- **Nota sobre `MANIFEST_ENTREGA.md` (raiz):** corresponde ao registo histórico imutável do CP04 e não representa o manifesto final CP06.
+- **Data de atualização:** 2026-12-06
+- **Estatuto deste documento:** **Manifesto pré-entrega (NÃO definitivo)** — o manifesto definitivo do pacote só pode ser emitido após a geração e validação integral do arquivo ZIP final.
+- **Nota sobre `MANIFEST_ENTREGA.md` (raiz):** corresponde ao registo histórico imutável do CP04 e não representa o manifesto do CP06.
 
 ---
 
-## 1. Âmbito do Pacote de Entrega CP06
+## 1. Linhagem de Commits e Estado dos Artefactos
+
+1. **Commit de origem do CP06:** `29d459122ec933fc76150952feafd2c75a57f109` (`CP06: Relatorio_CP6.md com correções ao relatório Word e capítulo CP06`).
+2. **Commit de reconciliação documental (publicado em `origin/main`):** `6d5a900a00d3f01186514a76697f7512d6520f2e` (`docs(cp06): audit and reconcile report, AI disclosure, workbook notes, README, and pre-delivery manifest` — 11 ficheiros publicados e confirmados via `git ls-remote origin main`).
+3. **Futuro commit de fecho da entrega:** ainda **não criado** — reunirá as correções pós-commit atuais (`RELATORIO_AUDITORIA_POS_COMMIT_CP06.md`) e os artefactos humanos ainda pendentes quando o grupo autorizar o fecho final.
+4. **Estado dos artefactos finais:**
+   - Relatório Markdown (`Trabalho_CP6/Relatorio_Final_rascunho.md`): reconciliado (1828 palavras no corpo, 28/28 `OK` em `verificacao_consistencia.py`).
+   - Relatório Word (`.docx`) e validação visual de paginação (4–6 páginas excluindo anexos): **inexistente / pendente**.
+   - Workbook oficial (`Trabalho_CP6/TestResults_T08_CP06_template.xlsx`): valores cacheados gravados com `fullCalcOnLoad="1"` (0 divergências face aos 6 CSVs); validação visual no Microsoft Excel **pendente**.
+   - Confirmações individuais (`Trabalho_CP6/CONFIRMACAO_CONTRIBUICOES_CP06.md`): **pendentes** (incluindo esclarecimento Érica Moreira / Beatriz Barbosa).
+   - Reprodução cruzada (`RUN-CP6X-*`, `Trabalho_CP6/INSTRUCOES_REPRODUCAO_CRUZADA.md`): **pendente de execução**.
+5. **Estado do ZIP e do `.sha256`:** **NÃO GERADOS** (bloqueados até resolução ou aceitação expressa das pendências acima; nenhum nome ou hash fictício de ZIP final é declarado).
+
+---
+
+## 2. Âmbito Previsto do Pacote de Entrega CP06
 
 ### Incluídos no âmbito previsto
 - `TVSI_T08_Students_B1.0/` (baseline oficial do docente, intacta)
@@ -28,12 +42,12 @@
 
 ---
 
-## 2. Inventário Criptográfico SHA-256 (201 ficheiros elegíveis)
+## 3. Inventário Criptográfico SHA-256 (204 ficheiros elegíveis no estado atual)
 
 | Ficheiro | Bytes | SHA-256 |
 |---|---:|---|
 | `CLAUDE.md` | 3,508 | `e5ab7f801ebd12559513cea3996aa1882c9f495dcae5d563b6b3c393affe144d` |
-| `README.md` | 17,071 | `86a0c3f253e8c13e9afc91f1405c78cdaf3172b770ce2c5ec058dd8600942a6b` |
+| `README.md` | 17,677 | `573996b94eeba6e916e7f57033f46d6d73097e69f4713f728428fe9ffe33a9c2` |
 | `TVSI_T08_Students_B1.0/AI_PROVENANCE.html` | 2,826 | `3ea599d9581c9002ec8b8c10acbb2c19a48124b982bdaadd379b22f8df6b703d` |
 | `TVSI_T08_Students_B1.0/AI_PROVENANCE.md` | 1,520 | `b254a4ea17c1ae0776eda3426460681f5e836cfbf3704c09bb9bbbc14e29e676` |
 | `TVSI_T08_Students_B1.0/BusinessRules.html` | 4,058 | `73c84d8502d9a762b29143788bac66d19bc48ec1acf5bedae249945d52d27a6e` |
@@ -173,10 +187,12 @@
 | `Trabalho_CP5/tools/analise_t6.py` | 5,757 | `75794c069ccfe2c47bcfd7f35c291dae476194b0c2eea4c8b90e79c9ea18d3c3` |
 | `Trabalho_CP5/tools/build_workbook.py` | 18,788 | `642b295d40aac42b4175436d7dadce9ee76ad3633dde0d38294ea3721ce8a61c` |
 | `Trabalho_CP5/tools/oracle.py` | 1,506 | `9493b082c1fb0f456104e29b56a8260d8a2a19f53068c1f3f512a2158adac2dc` |
-| `Trabalho_CP6/AI_DISCLOSURE.md` | 12,723 | `a2ebf3d101cf67dbf9234d3c3243e177f728c3563bd626a0b31fe778d16a3631` |
+| `Trabalho_CP6/AI_DISCLOSURE.md` | 12,892 | `6eb86c9cb4ab56c97b5761a8591459f361746aeb50c48dcba968be8c469c1e20` |
+| `Trabalho_CP6/CONFIRMACAO_CONTRIBUICOES_CP06.md` | 3,421 | `8d83882e53c03d22950b986209ba45c52e01bf966fd1f67aab21cd617f3c0cae` |
 | `Trabalho_CP6/CP6.md` | 10,159 | `a208d9a9c43ac6c956d2988f1181d1fd6fceef96a418eee330eee9c47fc8c9c3` |
-| `Trabalho_CP6/CP6_pendentes.md` | 7,270 | `665b547bf5c949df51548764d33c4ecf35657f845f126a342f73eefeb0664f76` |
+| `Trabalho_CP6/CP6_pendentes.md` | 7,697 | `5fec7d30eb990b3861e3a621aea209c3f221080d1c84ba461fc2ca66147b06f7` |
 | `Trabalho_CP6/DEMO.md` | 7,588 | `a2e3119a9fb3df10b2f65453fb6e5d8179d06dd953251a36c3ea0b3c49248191` |
+| `Trabalho_CP6/INSTRUCOES_REPRODUCAO_CRUZADA.md` | 4,862 | `a48a5e5ffe4c9daf5b531f9cb1cf3e81d0d4cdee0c5cdb715c66b00b1da93217` |
 | `Trabalho_CP6/Relatorio_CP6.md` | 22,506 | `89b253f256d34fd066ac7d27c13aa78133253729ccd57a1e39c928df0e4012b8` |
 | `Trabalho_CP6/Relatorio_Final_rascunho.md` | 14,200 | `1b3e6f115ee7eff3cfd90fbe47f4edb129abe66068186a1565c95d9821e3ed18` |
 | `Trabalho_CP6/TestResults_T08_CP06.xlsx` | 53,418 | `3b3e13d7717abdd59e1ef82d561eec1e7d34196bc55551b6e64f483a73d6175b` |
@@ -185,16 +201,17 @@
 | `Trabalho_CP6/ai_log/CP6_prompt_claude_code.md` | 10,159 | `a208d9a9c43ac6c956d2988f1181d1fd6fceef96a418eee330eee9c47fc8c9c3` |
 | `Trabalho_CP6/baseline_humana/README.md` | 936 | `246cf4b8d3eda68792f5077f27f6abccafd74ef30a9687363ad1b1bab394eb9e` |
 | `Trabalho_CP6/baseline_humana/human_cases.json` | 2,219 | `18d6d52445c09afaef1e8fd8d3509f0bb040d3d32d6e44359aa843ff707d7fca` |
-| `Trabalho_CP6/csv_import/LEIA-ME.md` | 3,461 | `39ace7d31562fc24632717161759c7237902fcad474b4a15bc007f93491c7332` |
+| `Trabalho_CP6/csv_import/LEIA-ME.md` | 3,589 | `ba5718ac9abe78eb5c7cf997924abe354b9c4a1e27c9da2239d018bf7efaa14a` |
 | `Trabalho_CP6/csv_import/layout_professor/Coverage_ligacoes_A21.csv` | 1,039 | `46a4ee16e23b70f41a61ae95e3a15a45f27248520e4e3dd84da5e9bcfe707b57` |
 | `Trabalho_CP6/csv_import/layout_professor/Defects.csv` | 6,213 | `274a02f00617f9024b03606cda2ac094f930f4e2a2985baa360f232556664717` |
 | `Trabalho_CP6/csv_import/layout_professor/Executions.csv` | 90,719 | `00304fde2dae35e7b259c6b85877fab16ccdd486d16a246150b4ebbb618aeb2c` |
 | `Trabalho_CP6/csv_import/layout_professor/Static_Review.csv` | 2,486 | `ca7a24b0bd63ff0706da86d04c03f791a25e099a31b2e96445d69d24304e40df` |
 | `Trabalho_CP6/csv_import/layout_professor/Technique.csv` | 4,157 | `19cbf876e658db50d4808216fbcf58ca2a26be81f03121633a03d1baf151ab4e` |
 | `Trabalho_CP6/csv_import/layout_professor/Test_Cases.csv` | 21,505 | `112dc2e0b7f0232a9651c8c5211683d91179aea9931032f33fd40b70a327e430` |
+| `Trabalho_CP6/evidence/RELATORIO_AUDITORIA_POS_COMMIT_CP06.md` | 10,602 | `919ebb7f01217da1a9c0622669daf88ab233f031ea5dea646258376587dac2a3` |
 | `Trabalho_CP6/evidence/RELATORIO_CORRECOES_CP06.md` | 9,000 | `ed50295aa9bcf0dda8505af84a615c9c53a78bd6d8de44210edb3dff66e10595` |
-| `Trabalho_CP6/evidence/VALIDACAO_FINAL_CP06.md` | 8,204 | `015d802f631e29bbe48d579fca41d7c1b5edf9223aed68b49e944cfadc5d2ef6` |
-| `Trabalho_CP6/evidence/coverage_valores_esperados.txt` | 1,437 | `1330c8bdf5c10b060897ec26aa3f717f394be51e679c0685aaefe99bc7b0781f` |
+| `Trabalho_CP6/evidence/VALIDACAO_FINAL_CP06.md` | 11,913 | `09aca3caae95ff646e44f5a6dfa6c8b17858df06ef047fb843f094f9e395c2af` |
+| `Trabalho_CP6/evidence/coverage_valores_esperados.txt` | 1,561 | `488a6623df66b744fcb9b946bb712c75a0806170f586357c99341a359be6b5b8` |
 | `Trabalho_CP6/evidence/demo_ensaio_20261205.txt` | 2,346 | `ddc89b69ba1d7fd6f85b84220372df73ec1216c54b28b688c2a5ce57fb2eb18d` |
 | `Trabalho_CP6/evidence/diff_baseline_final.txt` | 236 | `870de28135876a139447ef60662581b12485d508806b05ef1c5ff91968b314ce` |
 | `Trabalho_CP6/evidence/oraculo_gap_cases_cp6.txt` | 2,985 | `5c1f83403451fb954b0533b9cb660c573ed9386d6bbbf38f945784809c7a8e1f` |
@@ -236,12 +253,11 @@
 
 ---
 
-## 3. Estado do ZIP Definitivo e Procedimento de Fecho
+## 4. Procedimento de Fecho (Apenas Após Resolução dos Bloqueios)
 
-Por existirem pendências bloqueantes que exigem intervenção humana antes da submissão final — nomeadamente: (1) confirmação nominal escrita das contribuições individuais por todos os membros (`CP6_pendentes.md` #5), (2) geração do relatório `.docx` e validação visual de paginação 4–6 páginas (`CP6_pendentes.md` #6), (3) reprodução cruzada noutra máquina por Érica Moreira (`CP6_pendentes.md` #2), (4) revisão pós-feedback de 9/12 (`CP6_pendentes.md` #1) e (5) commit autorizado das alterações no repositório Git — **não foi gerado um arquivo `TVSI_T08_Grupo5_CP06.zip` definitivo nesta auditoria**.
-
-Após o fecho das pendências e commit final autorizado:
-1. Regenerar a tabela SHA-256 deste manifesto sobre o commit final fechado.
-2. Gerar um único ZIP (`TVSI_T08_Grupo5_CP06.zip`) incluindo estritamente os diretórios/ficheiros da Secção 1 e excluindo `*_nao_mexer*`, `historico/`, `.git/`, `.DS_Store`, `__pycache__/`, temporários e ZIPs anteriores.
-3. Gerar `TVSI_T08_Grupo5_CP06.zip.sha256` (`shasum -a 256 TVSI_T08_Grupo5_CP06.zip > TVSI_T08_Grupo5_CP06.zip.sha256`).
-4. Testar a integridade (`unzip -t TVSI_T08_Grupo5_CP06.zip`) e reconciliar a listagem (`unzip -l`) com este manifesto.
+O pacote ZIP final e o respetivo `.sha256` só devem ser gerados após o fecho das pendências bloqueantes (ou autorização expressa do grupo) e do futuro commit de fecho autorizado:
+1. Regenerar este inventário SHA-256 sobre o commit final fechado (incluindo o `.docx` validado, as confirmações assinadas e o eventual `RUN-CP6X-*`).
+2. Gerar um único arquivo ZIP do grupo contendo estritamente os caminhos da Secção 2 e excluindo todos os artefactos proibidos.
+3. Testar a integridade do ZIP (`unzip -t`), listar o conteúdo (`unzip -l`) e confirmar ausência de artefactos excluídos.
+4. Calcular o SHA-256 do ZIP, criar o ficheiro `.sha256` externo, recalcular e confirmar correspondência exata.
+5. Emitir a versão definitiva do manifesto com o nome, dimensão em bytes e SHA-256 reais do ZIP final.

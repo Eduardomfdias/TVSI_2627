@@ -84,3 +84,36 @@ O CP06 está **documentalmente saneado para revisão/feedback**, mas **AINDA NÃ
 5. **Pendência — Guião e ensaio da apresentação de 15 min (`CP6_pendentes.md` #4):** prazo 15/12.
 6. **Pendência opcional — Confirmação visual do workbook oficial no Microsoft Excel (`CP6_pendentes.md` #3):** prazo 13/12.
 7. **Bloqueio — Commit autorizado e geração do ZIP definitivo + `.sha256` (Critério #13, `CP6_pendentes.md` #6):** executar apenas após fecho dos itens bloqueantes acima e autorização de commit.
+
+---
+
+## Atualização pós-commit — 6 de dezembro de 2026
+
+Esta secção regista a auditoria pós-commit executada após a publicação das correções documentais da secção anterior (que permanece intacta como registo histórico pré-commit).
+
+- **Commit de reconciliação documental publicado:** `6d5a900a00d3f01186514a76697f7512d6520f2e` (`docs(cp06): audit and reconcile report, AI disclosure, workbook notes, README, and pre-delivery manifest`), sobre o commit de origem CP06 `29d459122ec933fc76150952feafd2c75a57f109`.
+- **Verificação remota (`origin/main`):** confirmada em `2026-12-06` via `git ls-remote origin main` → `6d5a900a00d3f01186514a76697f7512d6520f2e	refs/heads/main`.
+- **11 ficheiros incluídos no commit `6d5a900`:**
+  1. `README.md`
+  2. `Trabalho_CP6/AI_DISCLOSURE.md`
+  3. `Trabalho_CP6/CP6_pendentes.md`
+  4. `Trabalho_CP6/MANIFEST_ENTREGA_CP06.md`
+  5. `Trabalho_CP6/Relatorio_CP6.md`
+  6. `Trabalho_CP6/Relatorio_Final_rascunho.md`
+  7. `Trabalho_CP6/csv_import/LEIA-ME.md`
+  8. `Trabalho_CP6/evidence/RELATORIO_CORRECOES_CP06.md`
+  9. `Trabalho_CP6/evidence/VALIDACAO_FINAL_CP06.md`
+  10. `Trabalho_CP6/evidence/coverage_valores_esperados.txt`
+  11. `Trabalho_CP6/evidence/verificacao_consistencia.txt`
+- **Correções documentais adicionais efetuadas na auditoria pós-commit (ainda não commitadas, aguardando autorização para futuro commit de fecho):**
+  - Atualização de `Trabalho_CP6/MANIFEST_ENTREGA_CP06.md` para remover referências pré-commit e distinguir `29d4591` (origem CP06), `6d5a900` (reconciliação documental publicada em `origin/main`) e futuro commit de fecho.
+  - Precisão forense sobre o recálculo do workbook oficial `TestResults_T08_CP06_template.xlsx` em `csv_import/LEIA-ME.md`, `evidence/coverage_valores_esperados.txt`, `CP6_pendentes.md`, `AI_DISCLOSURE.md` e `README.md`: o `.xlsx` possui `docProps/app.xml` = `Microsoft Excel Compatible / Openpyxl 3.1.5`, `calcPr fullCalcOnLoad="1"` e valores cacheados gravados (`24/24..0/0`); embora o commit `78709cb` atribua o cálculo ao LibreOffice, não existe log nem versão do LibreOffice arquivados no repositório, nem abertura/validação visual no Microsoft Excel.
+  - Criação de `Trabalho_CP6/CONFIRMACAO_CONTRIBUICOES_CP06.md` (formulário em branco para confirmação escrita dos 4 membros e resolução da divergência Érica Moreira / Beatriz Barbosa) e `Trabalho_CP6/INSTRUCOES_REPRODUCAO_CRUZADA.md` (guia de execução de `RUN-CP6X` para Érica Moreira).
+  - Registo integral da auditoria pós-commit em `Trabalho_CP6/evidence/RELATORIO_AUDITORIA_POS_COMMIT_CP06.md`.
+- **Pendências que permanecem abertas (o CP06 NÃO está fechado nem pronto para entrega final):**
+  1. Confirmação escrita individual dos 4 membros e resolução nominal da divergência Érica Moreira vs. Beatriz Barbosa (`CONFIRMACAO_CONTRIBUICOES_CP06.md`, `CP6_pendentes.md` #5) — **bloqueante**.
+  2. Geração do relatório Word (`.docx`) e validação visual de paginação (4–6 páginas excluindo anexos) (`CP6_pendentes.md` #6) — **bloqueante**.
+  3. Reprodução cruzada noutra máquina por Érica Moreira (`RUN-CP6X-*`, `INSTRUCOES_REPRODUCAO_CRUZADA.md`, `CP6_pendentes.md` #2) — **pendente de execução**.
+  4. Revisão do relatório pós-feedback docente de 9/12 (`CP6_pendentes.md` #1) e ensaio individual dos 4 membros para a apresentação de 15 min (`CP6_pendentes.md` #4) — **pendente**.
+  5. Abertura e validação visual do workbook oficial no Microsoft Excel (`CP6_pendentes.md` #3) — **pendente**.
+  6. Futuro commit de fecho autorizado e geração/verificação do ZIP definitivo (`TVSI_T08_Grupo5_CP06.zip` + `.sha256`) (`CP6_pendentes.md` #6) — **bloqueante**.

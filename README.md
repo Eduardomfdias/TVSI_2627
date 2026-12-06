@@ -98,8 +98,10 @@ TVSI_2627/
     ├── AI_DISCLOSURE.md                       # Declaração consolidada de IA e contribuições (CP01–CP06)
     ├── CP6_pendentes.md                       # Lista atualizada de pendências até 15/12/2026
     ├── DEMO.md                                # Guião da demonstração de 9/12/2026
-    ├── MANIFEST_ENTREGA_CP06.md               # Manifesto pré-entrega CP06 (SHA-256 e âmbito do ZIP)
-    ├── TestResults_T08_CP06_template.xlsx     # Workbook oficial (template do docente alargado, fórmulas recalculadas)
+    ├── MANIFEST_ENTREGA_CP06.md               # Manifesto pré-entrega CP06 (distinto do histórico CP04 e do futuro manifesto do ZIP)
+    ├── CONFIRMACAO_CONTRIBUICOES_CP06.md      # Formulário pendente de confirmação escrita individual dos 4 membros
+    ├── INSTRUCOES_REPRODUCAO_CRUZADA.md       # Instruções de reprodução cruzada (RUN-CP6X) para Érica Moreira
+    ├── TestResults_T08_CP06_template.xlsx     # Workbook oficial (template do docente alargado, valores cacheados e fullCalcOnLoad)
     ├── TestResults_T08_CP06.xlsx              # Workbook detalhado de apoio (11 colunas em Executions)
     ├── baseline_humana/                       # Cópia de referência da suite humana original congelada (H-01..H-16)
     ├── gap_cases_cp6.json / .design.json      # Desenho congelado dos 19 casos de lacuna (F-31..F-49)
@@ -192,11 +194,11 @@ A baseline `shipping.py` ficou intacta. Os defeitos descrevem-se apenas por inpu
 
 - Rascunho do relatório final (1828 palavras no corpo): `Trabalho_CP6/Relatorio_Final_rascunho.md`
 - Suite humana original congelada (`H-01..H-16`, commit `54ec4d3`): `Trabalho_CP6/baseline_humana/`
-- Workbook oficial (template do docente alargado, fórmulas recalculadas): `Trabalho_CP6/TestResults_T08_CP06_template.xlsx`
+- Workbook oficial (template do docente alargado, valores cacheados gravados e `fullCalcOnLoad="1"`; validação visual no Excel pendente): `Trabalho_CP6/TestResults_T08_CP06_template.xlsx`
 - Workbook detalhado de apoio (11 colunas em Executions): `Trabalho_CP6/TestResults_T08_CP06.xlsx`
 - Execução oficial: `Trabalho_CP6/runs/RUN-CP6-20261205-183401/` (ver `RUN_SUMMARY.md`)
 - Verificação automática de consistência: `python3 Trabalho_CP6/tools/verificacao_consistencia.py` → `Trabalho_CP6/evidence/verificacao_consistencia.txt`
-- Declaração de IA (CP01–CP06): `Trabalho_CP6/AI_DISCLOSURE.md`
-- Guião da demonstração: `Trabalho_CP6/DEMO.md` (script `Trabalho_CP6/tools/demo.sh`)
-- Manifesto pré-entrega CP06: `Trabalho_CP6/MANIFEST_ENTREGA_CP06.md` (ZIP definitivo pendente de fecho das tarefas bloqueantes em `CP6_pendentes.md`)
+- Declaração de IA (CP01–CP06): `Trabalho_CP6/AI_DISCLOSURE.md` (confirmação individual em `Trabalho_CP6/CONFIRMACAO_CONTRIBUICOES_CP06.md`)
+- Guião da demonstração: `Trabalho_CP6/DEMO.md` (script `Trabalho_CP6/tools/demo.sh`) e instruções de reprodução cruzada: `Trabalho_CP6/INSTRUCOES_REPRODUCAO_CRUZADA.md`
+- Manifestos: `MANIFEST_ENTREGA.md` (histórico CP04, preservado); `Trabalho_CP6/MANIFEST_ENTREGA_CP06.md` (manifesto pré-entrega CP06; o manifesto definitivo do ZIP só será emitido após geração e validação do arquivo final)
 - Correções pendentes até 15/12: `Trabalho_CP6/CP6_pendentes.md`
