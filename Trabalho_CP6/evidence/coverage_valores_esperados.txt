@@ -14,5 +14,5 @@ Total de ligações desenhadas: 95
 Total de ligações executadas: 95
 Total de ligações não executadas: 0
 
-Nota: não há LibreOffice nesta máquina; os valores calculados pelo Excel devem ser confirmados ao abrir o ficheiro
-(Fórmulas > Calcular agora) e comparados com esta tabela.
+Nota histórica (05-12-2026): na geração inicial não havia LibreOffice disponível na máquina; os valores acima foram obtidos por simulação literal das fórmulas em Python.
+Atualização de reconciliação (06-12-2026): no commit 78709cb, as fórmulas da folha Coverage do workbook oficial `Trabalho_CP6/TestResults_T08_CP06_template.xlsx` foram recalculadas em LibreOffice e os valores cacheados ficaram gravados no ficheiro (com `fullCalcOnLoad="1"`), coincidindo integralmente com esta tabela (0 erros de fórmula, 0 flags 'Check IDs / duplicate'). Nota sobre R08: 0/0 indica ausência de ligações de teste executáveis por natureza documental do requisito (ver folha Technique e AI_DISCLOSURE.md), não cobertura de 100%. Na máquina de auditoria atual não há LibreOffice instalado, pelo que não foi efetuado novo recálculo local; o Microsoft Excel ainda não foi utilizado, mantendo-se pendente apenas a confirmação visual opcional no Excel (`CP6_pendentes.md` #3).

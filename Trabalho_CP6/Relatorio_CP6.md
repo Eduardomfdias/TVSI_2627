@@ -2,7 +2,7 @@
 
 Este ficheiro tem duas partes. A **Parte A** lista as correções a fazer nos capítulos que já estão no Word (versão entregue no CP05, 71 páginas). A **Parte B** é o texto do novo capítulo do CP06, pronto a colar, já com a numeração que fica depois de inserido.
 
-Antes de colar, convém ter em conta uma coisa. O professor pediu em três checkpoints seguidos (CP01, CP03 e CP04) relatórios mais curtos e artefactos que evoluam, e o CP06 pede um **rascunho de relatório de 4–6 páginas**. Esse rascunho já existe em `Trabalho_CP6/Relatorio_Final_rascunho.md` (1712 palavras). Para o CP06, o mais seguro é entregar esse rascunho como relatório principal e o documento cumulativo de 71 páginas, já com o capítulo CP06, como anexo histórico.
+Antes de colar, convém ter em conta uma coisa. O professor pediu em três checkpoints seguidos (CP01, CP03 e CP04) relatórios mais curtos e artefactos que evoluam, e o CP06 pede um **rascunho de relatório de 4–6 páginas**. Esse rascunho já existe em `Trabalho_CP6/Relatorio_Final_rascunho.md` (1828 palavras no corpo). Para o CP06, o mais seguro é entregar esse rascunho como relatório principal e o documento cumulativo de 71 páginas, já com o capítulo CP06, como anexo histórico.
 
 ---
 
@@ -87,7 +87,7 @@ Tabela 44 – Feedback dos checkpoints anteriores e ação no CP06
 | Não generalizar conclusões sobre a IA a partir de um conjunto curado de 12 candidatos | CP03 | Conclusões limitadas a este material, no relatório e na demonstração. Corrigidas as frases dos §8.5.2 e §8.5.3 (Parte A3) |
 | Um teste da IA com PASS não tem necessariamente um oráculo correto | CP04 | Destacado no relatório e na demonstração: AI-05 e AI-06 passam no runner com expectativas erradas (DATA-01, DATA-02) |
 | Distinguir falhas observadas de causas supostas na implementação | CP02 | Defeitos descritos só por sintoma. Retiradas as referências ao código que restavam (Parte A2) |
-| Relatório mais curto, apoiado no workbook e nas evidências | CP01, CP03, CP04 | Rascunho do relatório final com 1712 palavras no corpo. O detalhe fica no workbook e nos ficheiros de evidência |
+| Relatório mais curto, apoiado no workbook e nas evidências | CP01, CP03, CP04 | Rascunho do relatório final com 1828 palavras no corpo. O detalhe fica no workbook e nos ficheiros de evidência |
 | Resolver a versão do Python e repetir a verificação de ambiente | CP01, CP02 | Resolvido no CP05 (Python 3.12.16). No CP06 os controlos de processo também foram repetidos em 3.12.16 (§11.4) |
 
 Foi ainda retirada uma prioridade do plano do CP05. A Tabela 40 previa como P0 "Resolver os quatro defeitos confirmados na aplicação", com correção em `shipping.py`, e como P1 chegar a 100% PASS com exit code 0. As duas foram retiradas. O enunciado diz que o grupo está a testar software fornecido e não a desenvolvê-lo, e o pacote exige manter o objeto de teste inalterado. Corrigir a aplicação apagaria as evidências dos defeitos. O sucesso do trabalho mede-se pela qualidade do desenho, das evidências e dos relatórios, não pelo número de PASS. Um exit code 1 é o resultado esperado quando a suite deteta defeitos reais.

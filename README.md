@@ -17,11 +17,13 @@
 
 O objetivo deste projeto consiste na aplicação do método de **comparação crítica entre o desenho de testes humano e o desenho assistido por Inteligência Artificial**, tendo como objeto de teste o componente de software `shipping.py` (Build oficial `T08-B1.0`).
 
-O trabalho cobre integralmente os quatro checkpoints (**CP01 a CP04**):
+O trabalho cobre os seis checkpoints até ao momento (**CP01 a CP06**), preservando integralmente o histórico dos checkpoints anteriores:
 - **CP01 (Charter & Environment):** Definição do charter de testes, papéis dos elementos, avaliação de riscos e verificação técnica de ambiente com o teste de fumo `H-ENV`.
 - **CP02 (Static Review & Oracle Model):** Revisão estática das regras BR-01 a BR-08, modelação do oráculo independente e desenho/congelamento formal da suite humana (`H-01` a `H-16`) a 30 de outubro de 2026 (commit `54ec4d3`).
 - **CP03 (AI Candidate Review & Final Suite Design):** Auditoria crítica dos 12 candidatos de IA (`AI-01` a `AI-12`), identificação de erros de oráculo na IA, expansão para a suite final combinada e demonstração computacional da regra de independência BR-05.
-- **CP04 (Test Execution & Evidence Management):** Execução integral das suites em múltiplos interpretadores Python (3.9 e 3.12), gestão de evidências de execução reproduzíveis em `Trabalho_CP4/`, auditoria profunda do livro de cálculo Excel com coluna autónoma de requisitos, caracterização dos defeitos de implementação (`DEF-01` a `DEF-04`) e dos problemas de dados de IA (`DATA-01` a `DATA-03`), automação de auditoria (`Trabalho_CP4/audit_cp4.py`) e fecho do pacote de entrega.
+- **CP04 (Test Execution & Evidence Management):** Execução integral das suites em múltiplos interpretadores Python (3.9 e 3.12), gestão de evidências de execução reproduzíveis em `Trabalho_CP4/`, auditoria do workbook Excel, caracterização dos defeitos de implementação (`DEF-01` a `DEF-04`) e dos problemas de dados de IA (`DATA-01` a `DATA-03`), e fecho do pacote CP04.
+- **CP05 (Coverage, Findings & Baseline Restoration):** Reposição integral da baseline do docente (`TVSI_T08_Students_B1.0/`), reexecução conforme em Python 3.12.16 (`RUN-CP5-20261122-212810`), defeitos descritos exclusivamente por sintoma, comparação T6 humano vs. IA (`H-01..H-12` vs. `AI-01..AI-12`), reconstrução da cobertura e desenho inicial dos casos de lacuna (`F-31..F-47`).
+- **CP06 (Near-final Review & Demonstration):** Separação formal da suite humana original congelada (`Trabalho_CP6/baseline_humana/`), adição e validação nominal dos 19 casos de lacuna (`F-31..F-49`), execução oficial em Python 3.12.16 (`RUN-CP6-20261205-183401`), repetição dos 9 controlos de processo (`P-BR05-01..04` e `P-ROB-01..05`) em Python 3.12.16, workbook oficial no template do docente (`TestResults_T08_CP06_template.xlsx`), rascunho do relatório final de 4–6 páginas (`Relatorio_Final_rascunho.md`) e guião de demonstração (`DEMO.md`).
 
 ---
 
@@ -29,12 +31,14 @@ O trabalho cobre integralmente os quatro checkpoints (**CP01 a CP04**):
 
 ```text
 TVSI_2627/
-├── README.md                                  # Documentação principal e guia de reprodução
-├── MANIFEST_ENTREGA.md                        # Manifesto de integridade criptográfica SHA-256
+├── README.md                                  # Documentação principal e guia de reprodução (atualizado até CP06)
+├── MANIFEST_ENTREGA.md                        # Manifesto histórico do CP04 (preservado)
 ├── historico/                                 # Relatórios de auditoria e consolidados CP04/CP05 (fora do ZIP de entrega)
 ├── CLAUDE.md                                  # Guia de contexto e convenções do projeto
 ├── .gitignore                                 # Regras de exclusão Git (macOS, Python)
-├── TVSI_T08_Grupo5_CP04.zip                   # Arquivo final de submissão do Grupo 5
+├── TVSI_T08_Grupo5_CP03.zip                   # Arquivo histórico de submissão CP03
+├── TVSI_T08_Grupo5_CP04.zip (.sha256)         # Arquivo histórico de submissão CP04
+├── TVSI_T08_Grupo5_CP05.zip (.sha256)         # Arquivo histórico de submissão CP05
 ├── TVSI_T08_Students_B1.0/                    # Pacote baseline oficial fornecido pelo docente
 │   ├── BusinessRules.md / .html               # Regras de negócio normativas (BR-01 a BR-08)
 │   ├── StudentAssignment.md / .html           # Guião e requisitos de avaliação do trabalho
@@ -81,17 +85,43 @@ TVSI_2627/
     └── evidence/                              # Evidências especializadas de controlo e robustez
         ├── br05_independence_cp4.json         # Evidência computacional das 4 propriedades BR-05 (PASS)
         └── runner_robustness_evidence.json    # Evidência dos 5 cenários de robustez do runner (Exit Code 2)
+├── Trabalho_CP5/                              # Checkpoint 5 — Cobertura, Reexecução 3.12 e Restauro Baseline
+│   ├── CP5.md / Relatorio_CP5.md              # Plano e relatório entregue no CP05
+│   ├── AI_DISCLOSURE.md                       # Declaração de IA do CP05
+│   ├── TestResults_T08_CP05.xlsx              # Workbook CP05 (cópia entregue preservada em entregue/)
+│   ├── tools/oracle.py                        # Oráculo independente derivado das BR
+│   ├── evidence/baseline_restauro_20261122/   # Evidência da reposição integral da baseline do docente
+│   └── runs/RUN-CP5-20261122-212810/          # Execução conforme Python 3.12.16, t6_comparacao e reproduções isoladas
+└── Trabalho_CP6/                              # Checkpoint 6 — Consolidação Quase-Final e Demonstração
+    ├── Relatorio_Final_rascunho.md            # Rascunho do relatório final (4–6 páginas; 1828 palavras no corpo)
+    ├── Relatorio_CP6.md                       # Correções ao Word cumulativo e capítulo CP06
+    ├── AI_DISCLOSURE.md                       # Declaração consolidada de IA e contribuições (CP01–CP06)
+    ├── CP6_pendentes.md                       # Lista atualizada de pendências até 15/12/2026
+    ├── DEMO.md                                # Guião da demonstração de 9/12/2026
+    ├── MANIFEST_ENTREGA_CP06.md               # Manifesto pré-entrega CP06 (SHA-256 e âmbito do ZIP)
+    ├── TestResults_T08_CP06_template.xlsx     # Workbook oficial (template do docente alargado, fórmulas recalculadas)
+    ├── TestResults_T08_CP06.xlsx              # Workbook detalhado de apoio (11 colunas em Executions)
+    ├── baseline_humana/                       # Cópia de referência da suite humana original congelada (H-01..H-16)
+    ├── gap_cases_cp6.json / .design.json      # Desenho congelado dos 19 casos de lacuna (F-31..F-49)
+    ├── validacao_gap_cases.md                 # Validação nominal das expectativas F-31..F-49 (Rui Carneiro, 05-12-2026)
+    ├── csv_import/layout_professor/           # CSVs normalizados para o template do docente
+    ├── runs/RUN-CP6-20261205-183401/          # Execução oficial CP06 em Python 3.12.16 (final, gap cases, P-BR05, P-ROB)
+    ├── evidence/                              # Evidências de consistência, cobertura, hashes e relatórios de auditoria CP06
+    └── tools/                                 # Scripts de verificação, demonstração e construção do workbook CP06
 ```
 
 ---
 
-## 3. Síntese dos Resultados Oficiais de Execução
+## 3. Síntese dos Resultados Oficiais de Execução (Python 3.12.16)
 
-| Suite de Testes | Ficheiro Fonte | Casos | PASS | FAIL | Taxa de Conformidade |
-|---|---|:---:|:---:|:---:|:---:|
-| **Humana (com H-ENV)** | `Trabalho_CP4/human_cases_cp4.json` | **17** | **11** | **6** | 64.7% |
-| **Candidatos IA Originais** | `TVSI_T08_Students_B1.0/app/ai_candidates.json` | **12** | **10** *(runner)* | **2** | 83.3% *(aparente)* |
-| **Suite Final Combinada** | `Trabalho_CP4/final_cases.json` | **30** | **20** | **10** | 66.7% |
+| Suite de Testes | Run Oficial | Casos | PASS | FAIL | Observações |
+|---|---|:---:|:---:|:---:|---|
+| **Humana original — camada (a) (`H-01..H-16`)** | `RUN-CP5-20261122-212810` | **16** | **10** | **6** | Congelada no commit `54ec4d3`; exclui `H-ENV` |
+| **Humana + `H-ENV`** | `RUN-CP5-20261122-212810` | **17** | **11** | **6** | Inclui smoke test de ambiente `H-ENV` (PASS) |
+| **Candidatos IA originais (`AI-01..AI-12`)** | `RUN-CP5-20261122-212810` | **12** | **10** *(runner)* | **2** | `AI-05` e `AI-06` passam com expectativas erradas (`DATA-01`, `DATA-02`) |
+| **Suite Final — camadas (a)+(b) (`H-01..H-16`, `F-17..F-30`)** | `RUN-CP6-20261205-183401` | **30** | **20** | **10** | Sem divergências face ao `RUN-CP5` |
+| **Casos de Lacuna — camada (c) (`F-31..F-49`)** | `RUN-CP6-20261205-183401` | **19** | **10** | **9** | Nenhum defeito novo (`DEF-01`, `DEF-03`, `DEF-04` apenas) |
+| **Controlos de Processo (`P-BR05-01..04`, `P-ROB-01..05`)** | `RUN-CP6-20261205-183401` | **9** | **9** | **0** | Repetidos em Python 3.12.16 com paridade face ao CP04 |
 
 > **Nota Metodológica Crucial:** Os casos `AI-05` e `AI-06` obtêm `PASS` no runner original porque as expectativas fornecidas pela IA reproduzem os próprios defeitos do código. A avaliação humana independente das regras de negócio demonstrou que estes casos contêm expectativas inválidas (`DATA-01` e `DATA-02`), tendo sido rejeitados na revisão. O runner histórico foi preservado sem adulteração artificial.
 
@@ -160,9 +190,13 @@ A baseline `shipping.py` ficou intacta. Os defeitos descrevem-se apenas por inpu
 
 ## CP06 — Relatório quase final e demonstração (9/12/2026)
 
-- Rascunho do relatório final: `Trabalho_CP6/Relatorio_Final_rascunho.md`
-- Suite humana original congelada (H-01..H-16, commit `54ec4d3`): `Trabalho_CP6/baseline_humana/`
-- Workbook principal (template do docente alargado e preenchido): `Trabalho_CP6/TestResults_T08_CP06_template.xlsx`
+- Rascunho do relatório final (1828 palavras no corpo): `Trabalho_CP6/Relatorio_Final_rascunho.md`
+- Suite humana original congelada (`H-01..H-16`, commit `54ec4d3`): `Trabalho_CP6/baseline_humana/`
+- Workbook oficial (template do docente alargado, fórmulas recalculadas): `Trabalho_CP6/TestResults_T08_CP06_template.xlsx`
+- Workbook detalhado de apoio (11 colunas em Executions): `Trabalho_CP6/TestResults_T08_CP06.xlsx`
 - Execução oficial: `Trabalho_CP6/runs/RUN-CP6-20261205-183401/` (ver `RUN_SUMMARY.md`)
+- Verificação automática de consistência: `python3 Trabalho_CP6/tools/verificacao_consistencia.py` → `Trabalho_CP6/evidence/verificacao_consistencia.txt`
+- Declaração de IA (CP01–CP06): `Trabalho_CP6/AI_DISCLOSURE.md`
 - Guião da demonstração: `Trabalho_CP6/DEMO.md` (script `Trabalho_CP6/tools/demo.sh`)
+- Manifesto pré-entrega CP06: `Trabalho_CP6/MANIFEST_ENTREGA_CP06.md` (ZIP definitivo pendente de fecho das tarefas bloqueantes em `CP6_pendentes.md`)
 - Correções pendentes até 15/12: `Trabalho_CP6/CP6_pendentes.md`

@@ -2,7 +2,7 @@
 
 ## Estado
 
-A importação já foi feita: o workbook principal é `Trabalho_CP6/TestResults_T08_CP06_template.xlsx` (template alargado preenchido com estes CSV por `tools/preencher_template_cp6.py`). **Falta abri-lo no Excel e carregar em Fórmulas > Calcular agora** para confirmar a Coverage. Os passos abaixo ficam como registo de como foi feito e para repetir se for preciso.
+A importação e o recálculo de fórmulas já foram feitos: o workbook oficial é `Trabalho_CP6/TestResults_T08_CP06_template.xlsx` (template alargado preenchido com estes CSV por `tools/preencher_template_cp6.py`). Em **06-12-2026** (commit `78709cb`), as fórmulas da folha `Coverage` foram recalculadas em LibreOffice e os valores calculados ficaram gravados no ficheiro, com `calcPr fullCalcOnLoad="1"` para recálculo automático ao abrir no Microsoft Excel. Na auditoria final confirmou-se a paridade integral dos 6 CSV com o workbook (0 divergências) e dos valores cacheados R01–R08 (`24/24, 25/25, 17/17, 12/12, 7/7, 5/5, 5/5, 0/0`). **O Microsoft Excel ainda não foi utilizado para inspeção visual** — permanece pendente apenas uma confirmação visual opcional no Excel (`CP6_pendentes.md` #3). Os passos abaixo ficam como registo de como foi feito e para repetir se for preciso.
 
 ## Como foi feito
 
@@ -15,7 +15,7 @@ A importação já foi feita: o workbook principal é `Trabalho_CP6/TestResults_
    | `Executions.csv` | Executions | 185 |
    | `Defects.csv` | Defects | 10 |
    | `Static_Review.csv` | Static Review | 5 |
-   | `Technique.csv` | Technique | 24 |
+   | `Technique.csv` | Technique | 25 |
    | `Coverage_ligacoes_A21.csv` | Coverage, **só colunas A–B a partir da linha 21** (C–E são fórmulas) | 95 |
 
    A primeira linha de cada CSV é o cabeçalho do template. Não a coles, porque já existe na linha 4.
@@ -28,7 +28,7 @@ O script `tools/alargar_template_cp6.py` já fez esta importação numa cópia t
 ## Diferenças de layout tratadas nos CSV
 
 - **Executions:** o template do professor tem 9 colunas (Run ID, Test ID, Date / environment, Actual outputs, Actual side effects, Tester / notes, Verdict, Evidence, Defect IDs). O nosso workbook tem 11. Nos CSV, "Requirement ID(s)" e "Expected outputs" foram para a coluna "Tester / notes" (`<tester> | Req: … | Expected: …`). Test ID e Verdict continuam nas colunas B e G, que são as que as fórmulas de Coverage leem.
-- **Prioridade (Test Cases):** a lista do template só aceita `High/Medium/Low`. Converteu-se Alta → High, Média → Medium e **Crítica → High** (H-13 e H-14), porque o template não tem um nível acima de High.
+- **Prioridade (`Test Cases`) vs. Severidade (`Defects`):** a lista de validação da coluna `Priority` na folha `Test Cases` do template só aceita `High/Medium/Low`; por isso, em `Test Cases`, converteu-se Alta → High, Média → Medium e **Crítica → High** (`H-13` e `H-14`). Na folha `Defects`, a coluna `Severity / rationale` é texto livre e **preserva integralmente a severidade original de todos os defeitos**, incluindo `DEF-03` como **Crítica**.
 
 ## Outros ficheiros
 
