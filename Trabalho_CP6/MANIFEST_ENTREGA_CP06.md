@@ -4,7 +4,7 @@
 - **Projeto:** TVSI 2026/27 — Universidade do Minho (Tecnologias e Verificação de Sistemas de Informação)
 - **Trabalho:** T08 — Desenho de Testes com Assistência de IA (Build `T08-B1.0`)
 - **Grupo e autores:** Grupo 5 — Eduardo Dias (`pg61456`), Rui Carneiro (`pg63791`), Érica Moreira (`pg65641`), Beatriz Barbosa (`pg63744`)
-- **Data de atualização:** 2026-12-06
+- **Data de atualização:** 2026-12-14
 - **Estatuto deste documento:** **Manifesto pré-entrega (NÃO definitivo)** — o manifesto definitivo do pacote só pode ser emitido após a geração e validação integral do arquivo ZIP final.
 - **Nota sobre `MANIFEST_ENTREGA.md` (raiz):** corresponde ao registo histórico imutável do CP04 e não representa o manifesto do CP06.
 
@@ -13,15 +13,18 @@
 ## 1. Linhagem de Commits e Estado dos Artefactos
 
 1. **Commit de origem do CP06:** `29d459122ec933fc76150952feafd2c75a57f109` (`CP06: Relatorio_CP6.md com correções ao relatório Word e capítulo CP06`).
-2. **Commit de reconciliação documental (publicado em `origin/main`):** `6d5a900a00d3f01186514a76697f7512d6520f2e` (`docs(cp06): audit and reconcile report, AI disclosure, workbook notes, README, and pre-delivery manifest` — 11 ficheiros publicados e confirmados via `git ls-remote origin main`).
-3. **Futuro commit de fecho da entrega:** ainda **não criado** — reunirá as correções pós-commit atuais (`RELATORIO_AUDITORIA_POS_COMMIT_CP06.md`) e os artefactos humanos ainda pendentes quando o grupo autorizar o fecho final.
-4. **Estado dos artefactos finais:**
-   - Relatório Markdown (`Trabalho_CP6/Relatorio_Final_rascunho.md`): reconciliado (1828 palavras no corpo, 28/28 `OK` em `verificacao_consistencia.py`).
-   - Relatório Word (`.docx`) e validação visual de paginação (4–6 páginas excluindo anexos): **inexistente / pendente**.
-   - Workbook oficial (`Trabalho_CP6/TestResults_T08_CP06_template.xlsx`): valores cacheados gravados com `fullCalcOnLoad="1"` (0 divergências face aos 6 CSVs); validação visual no Microsoft Excel **pendente**.
+2. **Commit de reconciliação documental (publicado em `origin/main`):** `6d5a900a00d3f01186514a76697f7512d6520f2e`.
+3. **Commit pós-auditoria (publicado em `origin/main`):** `de99f236ce255745fe291339c47e13ed88e0c53f`.
+4. **Commit base atual em `origin/main`:** `769ebf04833f920b2565d612b55f91a4f406840d` (`CP06: Relatorio_CP6.docx` — versão Word de `Relatorio_CP6.md`, para copiar para o documento cumulativo).
+5. **Commit de auditoria controlada e execução individual Rui:** a publicar sobre `769ebf0` com `RUN-CP6-RUI-20261209-095500` (49 testes reais), atualização dos workbooks (234 execuções), atualização documental e `Trabalho_CP6/AUDITORIA_FINAL_CP06.md`.
+6. **Futuro commit de fecho da entrega:** ainda **não criado** — aguardará fecho das pendências bloqueantes e autorização final.
+7. **Estado dos artefactos finais:**
+   - Relatório Markdown (`Trabalho_CP6/Relatorio_Final_rascunho.md`): reconciliado (**1872 palavras** no corpo, **34/34 `OK`** em `verificacao_consistencia.py`).
+   - Relatório Word de 4–6 páginas (gerado a partir de `Relatorio_Final_rascunho.md`, excluindo anexos): **inexistente / pendente** (nota: `Trabalho_CP6/Relatorio_CP6.docx` corresponde apenas à versão Word de `Relatorio_CP6.md` e não substitui o relatório final de 4–6 páginas).
+   - Workbook oficial (`Trabalho_CP6/TestResults_T08_CP06_template.xlsx`): 234 execuções (185 históricas + 49 de Rui Carneiro), valores cacheados gravados com `fullCalcOnLoad="1"`, 0 divergências face aos 6 CSVs; validação visual no Microsoft Excel **pendente**.
    - Confirmações individuais (`Trabalho_CP6/CONFIRMACAO_CONTRIBUICOES_CP06.md`): **pendentes** (incluindo esclarecimento Érica Moreira / Beatriz Barbosa).
-   - Reprodução cruzada (`RUN-CP6X-*`, `Trabalho_CP6/INSTRUCOES_REPRODUCAO_CRUZADA.md`): **pendente de execução**.
-5. **Estado do ZIP e do `.sha256`:** **NÃO GERADOS** (bloqueados até resolução ou aceitação expressa das pendências acima; nenhum nome ou hash fictício de ZIP final é declarado).
+   - Reprodução cruzada em Python 3.10+ (`RUN-CP6X-*`, `Trabalho_CP6/INSTRUCOES_REPRODUCAO_CRUZADA.md`): **pendente de execução**.
+8. **Estado do ZIP e do `.sha256`:** **NÃO GERADOS** (bloqueados até resolução ou aceitação expressa das pendências acima; nenhum nome ou hash fictício de ZIP final é declarado).
 
 ---
 
@@ -42,12 +45,12 @@
 
 ---
 
-## 3. Inventário Criptográfico SHA-256 (204 ficheiros elegíveis no estado atual)
+## 3. Inventário Criptográfico SHA-256 (221 ficheiros elegíveis no estado atual)
 
 | Ficheiro | Bytes | SHA-256 |
 |---|---:|---|
 | `CLAUDE.md` | 3,508 | `e5ab7f801ebd12559513cea3996aa1882c9f495dcae5d563b6b3c393affe144d` |
-| `README.md` | 17,677 | `573996b94eeba6e916e7f57033f46d6d73097e69f4713f728428fe9ffe33a9c2` |
+| `README.md` | 18,041 | `09adc140dbf2dc348fde63a93c110854d43983d62befefa9cb5a693017756f19` |
 | `TVSI_T08_Students_B1.0/AI_PROVENANCE.html` | 2,826 | `3ea599d9581c9002ec8b8c10acbb2c19a48124b982bdaadd379b22f8df6b703d` |
 | `TVSI_T08_Students_B1.0/AI_PROVENANCE.md` | 1,520 | `b254a4ea17c1ae0776eda3426460681f5e836cfbf3704c09bb9bbbc14e29e676` |
 | `TVSI_T08_Students_B1.0/BusinessRules.html` | 4,058 | `73c84d8502d9a762b29143788bac66d19bc48ec1acf5bedae249945d52d27a6e` |
@@ -187,24 +190,26 @@
 | `Trabalho_CP5/tools/analise_t6.py` | 5,757 | `75794c069ccfe2c47bcfd7f35c291dae476194b0c2eea4c8b90e79c9ea18d3c3` |
 | `Trabalho_CP5/tools/build_workbook.py` | 18,788 | `642b295d40aac42b4175436d7dadce9ee76ad3633dde0d38294ea3721ce8a61c` |
 | `Trabalho_CP5/tools/oracle.py` | 1,506 | `9493b082c1fb0f456104e29b56a8260d8a2a19f53068c1f3f512a2158adac2dc` |
-| `Trabalho_CP6/AI_DISCLOSURE.md` | 12,892 | `6eb86c9cb4ab56c97b5761a8591459f361746aeb50c48dcba968be8c469c1e20` |
+| `Trabalho_CP6/AI_DISCLOSURE.md` | 13,224 | `a522a8cf657769aade8eb79a583c3612cca7be54a846dbbdc13bd737bf45f9e1` |
+| `Trabalho_CP6/AUDITORIA_FINAL_CP06.md` | 15,515 | `c0dc8f8ae0ee88de0fe28cdf2e53695a589a3f527f5b3cfdc4227939e2fcc9ce` |
 | `Trabalho_CP6/CONFIRMACAO_CONTRIBUICOES_CP06.md` | 3,421 | `8d83882e53c03d22950b986209ba45c52e01bf966fd1f67aab21cd617f3c0cae` |
 | `Trabalho_CP6/CP6.md` | 10,159 | `a208d9a9c43ac6c956d2988f1181d1fd6fceef96a418eee330eee9c47fc8c9c3` |
-| `Trabalho_CP6/CP6_pendentes.md` | 7,697 | `5fec7d30eb990b3861e3a621aea209c3f221080d1c84ba461fc2ca66147b06f7` |
+| `Trabalho_CP6/CP6_pendentes.md` | 7,888 | `5d6a1c36cb7dd0300d2661acb0f08bb2c2f82a014590a8446de18449cdddd634` |
 | `Trabalho_CP6/DEMO.md` | 7,588 | `a2e3119a9fb3df10b2f65453fb6e5d8179d06dd953251a36c3ea0b3c49248191` |
 | `Trabalho_CP6/INSTRUCOES_REPRODUCAO_CRUZADA.md` | 4,862 | `a48a5e5ffe4c9daf5b531f9cb1cf3e81d0d4cdee0c5cdb715c66b00b1da93217` |
-| `Trabalho_CP6/Relatorio_CP6.md` | 22,506 | `89b253f256d34fd066ac7d27c13aa78133253729ccd57a1e39c928df0e4012b8` |
-| `Trabalho_CP6/Relatorio_Final_rascunho.md` | 14,200 | `1b3e6f115ee7eff3cfd90fbe47f4edb129abe66068186a1565c95d9821e3ed18` |
-| `Trabalho_CP6/TestResults_T08_CP06.xlsx` | 53,418 | `3b3e13d7717abdd59e1ef82d561eec1e7d34196bc55551b6e64f483a73d6175b` |
-| `Trabalho_CP6/TestResults_T08_CP06_template.xlsx` | 64,514 | `d889e813f69904d6eb7a36c7c9abac2cc8821dcc487b93481657e072711056ad` |
+| `Trabalho_CP6/Relatorio_CP6.docx` | 21,402 | `93f7a971d4dc3eb9ec3d00af4f9d01b0fc3d9f493519a032ee8ce3aa70e68739` |
+| `Trabalho_CP6/Relatorio_CP6.md` | 22,715 | `02acfbf6afae9a059146ba215b4fe5fe532dae473cef070a4760e013804c6936` |
+| `Trabalho_CP6/Relatorio_Final_rascunho.md` | 14,632 | `19a102d238d65613571233b6308b4fbea4e1cf369a3060a6f6b203501be58d0c` |
+| `Trabalho_CP6/TestResults_T08_CP06.xlsx` | 56,383 | `48b58cca82a540bed8de094a487fc86dd7c425980b16e22401faa50734ddd2eb` |
+| `Trabalho_CP6/TestResults_T08_CP06_template.xlsx` | 65,812 | `48b90e587cc4be3ec6c9f6e37fe222f4276ba2e4d88c033c5da6ca0f9a50749b` |
 | `Trabalho_CP6/TestResults_T08_Template_alargado.xlsx` | 44,519 | `59b84252125c3df52a38c6fb3c86a3f9e6acc36520b57688f43ad348465f945e` |
 | `Trabalho_CP6/ai_log/CP6_prompt_claude_code.md` | 10,159 | `a208d9a9c43ac6c956d2988f1181d1fd6fceef96a418eee330eee9c47fc8c9c3` |
 | `Trabalho_CP6/baseline_humana/README.md` | 936 | `246cf4b8d3eda68792f5077f27f6abccafd74ef30a9687363ad1b1bab394eb9e` |
 | `Trabalho_CP6/baseline_humana/human_cases.json` | 2,219 | `18d6d52445c09afaef1e8fd8d3509f0bb040d3d32d6e44359aa843ff707d7fca` |
-| `Trabalho_CP6/csv_import/LEIA-ME.md` | 3,589 | `ba5718ac9abe78eb5c7cf997924abe354b9c4a1e27c9da2239d018bf7efaa14a` |
+| `Trabalho_CP6/csv_import/LEIA-ME.md` | 3,589 | `d6bcb9aa2420f97644915a866ce5d687b3410e968089c99803829fb7657669cf` |
 | `Trabalho_CP6/csv_import/layout_professor/Coverage_ligacoes_A21.csv` | 1,039 | `46a4ee16e23b70f41a61ae95e3a15a45f27248520e4e3dd84da5e9bcfe707b57` |
 | `Trabalho_CP6/csv_import/layout_professor/Defects.csv` | 6,213 | `274a02f00617f9024b03606cda2ac094f930f4e2a2985baa360f232556664717` |
-| `Trabalho_CP6/csv_import/layout_professor/Executions.csv` | 90,719 | `00304fde2dae35e7b259c6b85877fab16ccdd486d16a246150b4ebbb618aeb2c` |
+| `Trabalho_CP6/csv_import/layout_professor/Executions.csv` | 121,061 | `6a49799ba518c966d73403545306d37275e96ebeab52d3f6a4e350b76dbf5530` |
 | `Trabalho_CP6/csv_import/layout_professor/Static_Review.csv` | 2,486 | `ca7a24b0bd63ff0706da86d04c03f791a25e099a31b2e96445d69d24304e40df` |
 | `Trabalho_CP6/csv_import/layout_professor/Technique.csv` | 4,157 | `19cbf876e658db50d4808216fbcf58ca2a26be81f03121633a03d1baf151ab4e` |
 | `Trabalho_CP6/csv_import/layout_professor/Test_Cases.csv` | 21,505 | `112dc2e0b7f0232a9651c8c5211683d91179aea9931032f33fd40b70a327e430` |
@@ -216,7 +221,7 @@
 | `Trabalho_CP6/evidence/diff_baseline_final.txt` | 236 | `870de28135876a139447ef60662581b12485d508806b05ef1c5ff91968b314ce` |
 | `Trabalho_CP6/evidence/oraculo_gap_cases_cp6.txt` | 2,985 | `5c1f83403451fb954b0533b9cb660c573ed9386d6bbbf38f945784809c7a8e1f` |
 | `Trabalho_CP6/evidence/sha256_desenho_congelado.txt` | 266 | `27dbd20b74d28c07a8afadb5a8117367db91aecfcea97394d359b7d6e1c57eb7` |
-| `Trabalho_CP6/evidence/verificacao_consistencia.txt` | 2,359 | `0341c8c22e4647032d72637821f46a60536752f4bde5ab3bff6d3f95cb34c25f` |
+| `Trabalho_CP6/evidence/verificacao_consistencia.txt` | 3,242 | `8d4a0d0a18a762c1a398dc98376ec5a11e67767c45e508c0fb61f726e98aa4f7` |
 | `Trabalho_CP6/gap_cases_cp6.design.json` | 6,743 | `229af60f64b8923ad266f80cf9470ae39a33d5b91e9e9f9012f10167f5f7ec26` |
 | `Trabalho_CP6/gap_cases_cp6.json` | 3,497 | `ed992e9e310368fd7b7ccb6598fc01b8e2612308ae53be7f9292815ecb354ef3` |
 | `Trabalho_CP6/runs/RUN-CP6-20261205-183401/ENVIRONMENT.txt` | 435 | `42f26d40154fb9c0d8020cc13a4d8677bc3951f857f707641a7a7a6c9a1e876c` |
@@ -240,13 +245,28 @@
 | `Trabalho_CP6/runs/RUN-CP6-20261205-183401/sha256_before.txt` | 356 | `5276ad6c070727b7e9746b16bc262854abd18d408f1f65f78334bdd4f586a5b1` |
 | `Trabalho_CP6/runs/RUN-CP6-20261205-183401/suites/final_cases.json` | 5,475 | `31714bcb90702751107b21a27cc77d0a7f62d59ef158c6ae415b6ba42e6d1ffd` |
 | `Trabalho_CP6/runs/RUN-CP6-20261205-183401/suites/gap_cases_cp6.json` | 3,497 | `ed992e9e310368fd7b7ccb6598fc01b8e2612308ae53be7f9292815ecb354ef3` |
+| `Trabalho_CP6/runs/RUN-CP6-RUI-20261209-095500/ENVIRONMENT.txt` | 666 | `e6c0216d3b52613f2056653fb76828702654308f09dfdbbd6603ee65002a62b3` |
+| `Trabalho_CP6/runs/RUN-CP6-RUI-20261209-095500/RUN_ID` | 28 | `49d74120a47eb2cddc03d257f263d2f5725eafeb6fff390fc7d493f36d045407` |
+| `Trabalho_CP6/runs/RUN-CP6-RUI-20261209-095500/RUN_SUMMARY.md` | 2,875 | `de0066a79915ca39c2cf9add97a886e598f64ccfaec279a725fe2efa34658f51` |
+| `Trabalho_CP6/runs/RUN-CP6-RUI-20261209-095500/app/run_cases.py` | 1,251 | `36e1f23173dbf7c4e187910e65e1e02c7bcdea963c8f1b4b68425f60eb36c293` |
+| `Trabalho_CP6/runs/RUN-CP6-RUI-20261209-095500/app/shipping.py` | 628 | `693d5db56573f0458c99d8ab00073cb99400133c40d3f3eb5294033aa8029077` |
+| `Trabalho_CP6/runs/RUN-CP6-RUI-20261209-095500/comparacao_run_eduardo.txt` | 313 | `a8c0f6e5d36c16f7db93f5140d4e6ae1ae3b718cd65a18c3779616fa637d2492` |
+| `Trabalho_CP6/runs/RUN-CP6-RUI-20261209-095500/exit_codes.txt` | 30 | `f3140652fe8dd5baa574b54287d00f9bfb004222b7fe43edd3d5206ecdefd8b4` |
+| `Trabalho_CP6/runs/RUN-CP6-RUI-20261209-095500/results/final_cases.RUN-CP6-RUI-20261209-095500.results.json` | 9,256 | `d00f1858342312e2e1358348069a4f1229f2631f79383ab93142473c22f905fe` |
+| `Trabalho_CP6/runs/RUN-CP6-RUI-20261209-095500/results/final_cases.stdout.txt` | 9,257 | `e8d49091dce018d825ea8dba6bf8bbc0dcf48a3e596b1482168b286219c60747` |
+| `Trabalho_CP6/runs/RUN-CP6-RUI-20261209-095500/results/gap_cases_cp6.RUN-CP6-RUI-20261209-095500.results.json` | 5,991 | `06945b80e010afcc37fe65c2745f18fdc897ab346a08d26eae6c28727ffd735e` |
+| `Trabalho_CP6/runs/RUN-CP6-RUI-20261209-095500/results/gap_cases_cp6.stdout.txt` | 5,992 | `ce79ee78b8f0c6037a8efbe14676f2fc08873638ea5bec034ce99309fd0942e9` |
+| `Trabalho_CP6/runs/RUN-CP6-RUI-20261209-095500/sha256_after.txt` | 468 | `f886d2912b3b9a72c4b4a496130c7d3c393a093dc3bacf28e78d525fe9b6dbf7` |
+| `Trabalho_CP6/runs/RUN-CP6-RUI-20261209-095500/sha256_before.txt` | 468 | `f886d2912b3b9a72c4b4a496130c7d3c393a093dc3bacf28e78d525fe9b6dbf7` |
+| `Trabalho_CP6/runs/RUN-CP6-RUI-20261209-095500/suites/final_cases.json` | 5,475 | `31714bcb90702751107b21a27cc77d0a7f62d59ef158c6ae415b6ba42e6d1ffd` |
+| `Trabalho_CP6/runs/RUN-CP6-RUI-20261209-095500/suites/gap_cases_cp6.json` | 3,497 | `ed992e9e310368fd7b7ccb6598fc01b8e2612308ae53be7f9292815ecb354ef3` |
 | `Trabalho_CP6/tools/README_CP6_tools.md` | 2,808 | `d997ce4293aae65a76b50a8aba853434ad28cb3cfaeac0d431ba1864c4f711f2` |
 | `Trabalho_CP6/tools/alargar_template_cp6.py` | 8,250 | `7d4d2c9fe2891a92d4ace8212220c237078fb044892d3f1804381a4898b10465` |
 | `Trabalho_CP6/tools/build_workbook_cp6.py` | 17,406 | `945e962e5d0f5868062d7d5ba9d33edbc0c131d94f074a23c6820a61c7fa671d` |
 | `Trabalho_CP6/tools/demo.sh` | 3,015 | `5f97b7f70f73a096f8b8e9110024f83baa55163057d648b83da06f66b25d69f0` |
 | `Trabalho_CP6/tools/preencher_template_cp6.py` | 4,277 | `76641ae982371f323a04f369909e9f0b76fd3a7a583393a961d906f11de3abc1` |
 | `Trabalho_CP6/tools/runner_robustness_cp6.py` | 2,482 | `8f6c0b5c43ced610c585c4a3a90530ab181decdb4cb980a3671d960ecaaac176` |
-| `Trabalho_CP6/tools/verificacao_consistencia.py` | 4,511 | `62e37e6cee983a83e50d61e59664a07805308ba706f24f6947bf1384ae0e3682` |
+| `Trabalho_CP6/tools/verificacao_consistencia.py` | 5,854 | `5c78ffaa77c80da04af2cc8e591d44bdd669cf83ccc4c911b302f3b84e569aa7` |
 | `Trabalho_CP6/tools/verify_br05_independence_cp6.diff` | 337 | `562eb74b5a1e3830df8e8113df4c916a798459fcde86c611f6b661aa3149fb02` |
 | `Trabalho_CP6/tools/verify_br05_independence_cp6.py` | 10,481 | `dddfcc670dff31390986f1085c97d85900c2527b3ffbf2852a440ffac9b394b9` |
 | `Trabalho_CP6/validacao_gap_cases.md` | 5,239 | `2196d43eed1ef1ae0eeec82cff2caba197699801c3a653d6ab613ebf937ae85d` |
@@ -256,7 +276,7 @@
 ## 4. Procedimento de Fecho (Apenas Após Resolução dos Bloqueios)
 
 O pacote ZIP final e o respetivo `.sha256` só devem ser gerados após o fecho das pendências bloqueantes (ou autorização expressa do grupo) e do futuro commit de fecho autorizado:
-1. Regenerar este inventário SHA-256 sobre o commit final fechado (incluindo o `.docx` validado, as confirmações assinadas e o eventual `RUN-CP6X-*`).
+1. Regenerar este inventário SHA-256 sobre o commit final fechado (incluindo o `.docx` final de 4–6 páginas validado, as confirmações assinadas e o eventual `RUN-CP6X-*`).
 2. Gerar um único arquivo ZIP do grupo contendo estritamente os caminhos da Secção 2 e excluindo todos os artefactos proibidos.
 3. Testar a integridade do ZIP (`unzip -t`), listar o conteúdo (`unzip -l`) e confirmar ausência de artefactos excluídos.
 4. Calcular o SHA-256 do ZIP, criar o ficheiro `.sha256` externo, recalcular e confirmar correspondência exata.

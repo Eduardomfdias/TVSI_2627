@@ -1,0 +1,2 @@
+final_cases: n=30 PASS=20 FAIL=10 | diffs_vs_RUN-CP6-20261205-183401=0 | FAILs=['H-03', 'H-07', 'H-10', 'H-12', 'H-13', 'H-14', 'F-18', 'F-19', 'F-29', 'F-30']
+gap_cases_cp6: n=19 PASS=10 FAIL=9 | diffs_vs_RUN-CP6-20261205-183401=0 | FAILs=['F-36', 'F-37', 'F-38', 'F-39', 'F-40', 'F-41', 'F-42', 'F-43', 'F-46']

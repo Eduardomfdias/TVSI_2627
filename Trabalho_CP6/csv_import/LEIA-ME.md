@@ -12,7 +12,7 @@ A importação já foi feita: o workbook oficial é `Trabalho_CP6/TestResults_T0
    | Ficheiro | Folha | Linhas |
    | --- | --- | ---: |
    | `Test_Cases.csv` | Test Cases | 59 |
-   | `Executions.csv` | Executions | 185 |
+   | `Executions.csv` | Executions | 234 |
    | `Defects.csv` | Defects | 10 |
    | `Static_Review.csv` | Static Review | 5 |
    | `Technique.csv` | Technique | 25 |

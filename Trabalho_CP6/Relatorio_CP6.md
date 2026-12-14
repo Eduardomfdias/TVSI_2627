@@ -2,7 +2,7 @@
 
 Este ficheiro tem duas partes. A **Parte A** lista as correções a fazer nos capítulos que já estão no Word (versão entregue no CP05, 71 páginas). A **Parte B** é o texto do novo capítulo do CP06, pronto a colar, já com a numeração que fica depois de inserido.
 
-Antes de colar, convém ter em conta uma coisa. O professor pediu em três checkpoints seguidos (CP01, CP03 e CP04) relatórios mais curtos e artefactos que evoluam, e o CP06 pede um **rascunho de relatório de 4–6 páginas**. Esse rascunho já existe em `Trabalho_CP6/Relatorio_Final_rascunho.md` (1828 palavras no corpo). Para o CP06, o mais seguro é entregar esse rascunho como relatório principal e o documento cumulativo de 71 páginas, já com o capítulo CP06, como anexo histórico.
+Antes de colar, convém ter em conta uma coisa. O professor pediu em três checkpoints seguidos (CP01, CP03 e CP04) relatórios mais curtos e artefactos que evoluam, e o CP06 pede um **rascunho de relatório de 4–6 páginas**. Esse rascunho já existe em `Trabalho_CP6/Relatorio_Final_rascunho.md` (1872 palavras no corpo). Para o CP06, o mais seguro é entregar esse rascunho como relatório principal e o documento cumulativo de 71 páginas, já com o capítulo CP06, como anexo histórico.
 
 ---
 
@@ -87,7 +87,7 @@ Tabela 44 – Feedback dos checkpoints anteriores e ação no CP06
 | Não generalizar conclusões sobre a IA a partir de um conjunto curado de 12 candidatos | CP03 | Conclusões limitadas a este material, no relatório e na demonstração. Corrigidas as frases dos §8.5.2 e §8.5.3 (Parte A3) |
 | Um teste da IA com PASS não tem necessariamente um oráculo correto | CP04 | Destacado no relatório e na demonstração: AI-05 e AI-06 passam no runner com expectativas erradas (DATA-01, DATA-02) |
 | Distinguir falhas observadas de causas supostas na implementação | CP02 | Defeitos descritos só por sintoma. Retiradas as referências ao código que restavam (Parte A2) |
-| Relatório mais curto, apoiado no workbook e nas evidências | CP01, CP03, CP04 | Rascunho do relatório final com 1828 palavras no corpo. O detalhe fica no workbook e nos ficheiros de evidência |
+| Relatório mais curto, apoiado no workbook e nas evidências | CP01, CP03, CP04 | Rascunho do relatório final com 1872 palavras no corpo. O detalhe fica no workbook e nos ficheiros de evidência |
 | Resolver a versão do Python e repetir a verificação de ambiente | CP01, CP02 | Resolvido no CP05 (Python 3.12.16). No CP06 os controlos de processo também foram repetidos em 3.12.16 (§11.4) |
 
 Foi ainda retirada uma prioridade do plano do CP05. A Tabela 40 previa como P0 "Resolver os quatro defeitos confirmados na aplicação", com correção em `shipping.py`, e como P1 chegar a 100% PASS com exit code 0. As duas foram retiradas. O enunciado diz que o grupo está a testar software fornecido e não a desenvolvê-lo, e o pacote exige manter o objeto de teste inalterado. Corrigir a aplicação apagaria as evidências dos defeitos. O sucesso do trabalho mede-se pela qualidade do desenho, das evidências e dos relatórios, não pelo número de PASS. Um exit code 1 é o resultado esperado quando a suite deteta defeitos reais.
@@ -163,7 +163,7 @@ Ter todas as ligações executadas não demonstra que a aplicação está corret
 
 ### 11.6. Workbook
 
-O workbook principal do CP06 é `Trabalho_CP6/TestResults_T08_CP06_template.xlsx`. Foi preenchido sobre o template do docente, com a estrutura intacta: folhas, cabeçalhos, tabelas, validações e fórmulas iguais ao original, e só o intervalo das tabelas foi alargado até à linha 300. Contém 59 casos e 185 execuções, incluindo o histórico do CP02 ao CP06, com build, ambiente, tester, output observado e ficheiro de evidência em cada uma. As fórmulas da folha Coverage foram recalculadas e dão os valores da Tabela 48. A verificação automática (`tools/verificacao_consistencia.py`) confirmou que o relatório, os `.results.json` e o workbook coincidem.
+O workbook principal do CP06 é `Trabalho_CP6/TestResults_T08_CP06_template.xlsx`. Foi preenchido sobre o template do docente, com a estrutura intacta: folhas, cabeçalhos, tabelas, validações e fórmulas iguais ao original, e só o intervalo das tabelas foi alargado até à linha 300. Contém 59 casos e 234 execuções (incluindo o histórico CP02–CP06 e as 49 execuções individuais de Rui Carneiro no `RUN-CP6-RUI-20261209-095500`), com build, ambiente, tester, output observado e ficheiro de evidência em cada uma. As fórmulas da folha Coverage dão os valores da Tabela 48. A verificação automática (`tools/verificacao_consistencia.py`) confirmou que o relatório, os `.results.json` e o workbook coincidem.
 
 O workbook submetido no CP05 ficou guardado sem alterações em `Trabalho_CP5/entregue/`. Na revisão confirmou-se que o tester do `RUN-CP5-20261122-212810` foi Eduardo Dias, como está nesse workbook. Uma nota intermédia que o atribuía a outro membro foi corrigida no `ENVIRONMENT.txt`, sem apagar o histórico.
 
@@ -211,7 +211,7 @@ Tabela 51 – Contribuições no CP06
 | Membro | Trabalho realizado | Assistência de IA | Revisão humana |
 |---|---|---|---|
 | Eduardo Dias | Coordenação do CP06; operação do RUN-CP6 e dos controlos de processo; preparação do workbook e da demonstração; caso DEF-01 na demo | Claude Code para scripts, execução, workbook e rascunhos | Revisão dos resultados e do rascunho do relatório |
-| Rui Carneiro | Validação nominal das expectativas F-31 a F-49 (05-12-2026); caso DEF-02 na demo | — | Conferência das derivações caso a caso |
+| Rui Carneiro | Validação nominal das expectativas F-31 a F-49 (05-12-2026); execução individual de 49 casos (`final_cases` 30 + `gap_cases_cp6` 19) no `RUN-CP6-RUI-20261209-095500` (09-12-2026, Python 3.9.6, 0 divergências); caso DEF-02 na demo | — | Conferência das derivações caso a caso |
 | Érica Moreira | Caso DEF-04 e AI-09 na demo; reprodução noutra máquina (pendente) | — | — |
 | Beatriz Barbosa | Caso DEF-03 na demo; confirmação do workbook (pendente) | — | — |
 

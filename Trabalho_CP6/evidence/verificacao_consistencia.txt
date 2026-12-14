@@ -5,13 +5,19 @@ OK  humana + H-ENV (CP5): results.json=(17, 11, 6) esperado/relatório=(17, 11, 
 OK  IA original (CP5): results.json=(12, 10, 2) esperado/relatório=(12, 10, 2)
 OK  final (CP6): results.json=(30, 20, 10) esperado/relatório=(30, 20, 10)
 OK  lacunas F-31..F-49 (CP6): results.json=(19, 10, 9) esperado/relatório=(19, 10, 9)
+OK  final — execução individual Rui (CP6): results.json=(30, 20, 10) esperado/relatório=(30, 20, 10)
+OK  lacunas F-31..F-49 — execução individual Rui (CP6): results.json=(19, 10, 9) esperado/relatório=(19, 10, 9)
 OK  controlos P-BR05/P-ROB: 9/9 PASS
 OK  TestResults_T08_CP06.xlsx: 58 execuções RUN-CP6 com veredictos iguais aos results.json ({('gap_cases_cp6', 'PASS'): 10, ('gap_cases_cp6', 'FAIL'): 9, ('final_cases', 'PASS'): 20, ('final_cases', 'FAIL'): 10, ('process', 'PASS'): 9})
 OK  TestResults_T08_CP06.xlsx: outputs observados = results.json (divergências: nenhuma)
-OK  TestResults_T08_CP06.xlsx: total de execuções = 185 (esperado 185)
+OK  TestResults_T08_CP06.xlsx: 49 execuções RUN-CP6-RUI com veredictos iguais aos results.json ({('final_cases', 'PASS'): 20, ('final_cases', 'FAIL'): 10, ('gap_cases_cp6', 'PASS'): 10, ('gap_cases_cp6', 'FAIL'): 9})
+OK  TestResults_T08_CP06.xlsx: outputs observados RUN-CP6-RUI = results.json (divergências: nenhuma)
+OK  TestResults_T08_CP06.xlsx: total de execuções = 234 (esperado 234)
 OK  TestResults_T08_CP06_template.xlsx: 58 execuções RUN-CP6 com veredictos iguais aos results.json ({('gap_cases_cp6', 'PASS'): 10, ('gap_cases_cp6', 'FAIL'): 9, ('final_cases', 'PASS'): 20, ('final_cases', 'FAIL'): 10, ('process', 'PASS'): 9})
 OK  TestResults_T08_CP06_template.xlsx: outputs observados = results.json (divergências: nenhuma)
-OK  TestResults_T08_CP06_template.xlsx: total de execuções = 185 (esperado 185)
+OK  TestResults_T08_CP06_template.xlsx: 49 execuções RUN-CP6-RUI com veredictos iguais aos results.json ({('final_cases', 'PASS'): 20, ('final_cases', 'FAIL'): 10, ('gap_cases_cp6', 'PASS'): 10, ('gap_cases_cp6', 'FAIL'): 9})
+OK  TestResults_T08_CP06_template.xlsx: outputs observados RUN-CP6-RUI = results.json (divergências: nenhuma)
+OK  TestResults_T08_CP06_template.xlsx: total de execuções = 234 (esperado 234)
 OK  cobertura do relatório (§6) presente na simulação: R01 | 24 | 24
 OK  cobertura do relatório (§6) presente na simulação: R02 | 25 | 25
 OK  cobertura do relatório (§6) presente na simulação: R03 | 17 | 17
@@ -21,7 +27,7 @@ OK  cobertura do relatório (§6) presente na simulação: R06 | 5 | 5
 OK  cobertura do relatório (§6) presente na simulação: R07 | 5 | 5
 OK  cobertura do relatório (§6) presente na simulação: R08 | 0 | 0
 OK  cobertura do relatório (§6) presente na simulação: desenhadas: 95
-OK  palavras no corpo do relatório: 1828 (limite 1600–2000)
+OK  palavras no corpo do relatório: 1872 (limite 1600–2000)
 OK  relatório contém '10 PASS e 6 FAIL'
 OK  relatório contém '10 PASS e 2 FAIL'
 OK  relatório contém '20 PASS e 10 FAIL'

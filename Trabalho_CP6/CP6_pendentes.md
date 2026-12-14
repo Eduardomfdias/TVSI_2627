@@ -23,7 +23,7 @@ O `Relatorio_CP5.md` não foi alterado, porque é histórico já entregue. A cor
 
 ## 3. Verificação de consistência
 
-Reexecutada automaticamente em 06-12-2026 com `tools/verificacao_consistencia.py` (saída em `evidence/verificacao_consistencia.txt`), comparando o relatório corrigido, os `.results.json` e os dois workbooks (`TestResults_T08_CP06_template.xlsx`, o oficial, e `TestResults_T08_CP06.xlsx`, o de apoio). Operador do RUN-CP5: Eduardo Dias (confirmado a 06-12-2026, igual ao workbook entregue no CP05 em `Trabalho_CP5/entregue/`); validação dos resultados por Eduardo Dias, Érica Moreira e Beatriz Barbosa (confirmação nominal individual ainda pendente na tarefa 5):
+Reexecutada automaticamente em 09-12-2026 com `tools/verificacao_consistencia.py` (saída em `evidence/verificacao_consistencia.txt`), comparando o relatório, os `.results.json` (incluindo a execução individual de Rui Carneiro `RUN-CP6-RUI-20261209-095500`) e os dois workbooks (`TestResults_T08_CP06_template.xlsx`, o oficial, e `TestResults_T08_CP06.xlsx`, o de apoio). Operador do RUN-CP5: Eduardo Dias (confirmado a 06-12-2026, igual ao workbook entregue no CP05 em `Trabalho_CP5/entregue/`); validação dos resultados por Eduardo Dias, Érica Moreira e Beatriz Barbosa (confirmação nominal individual ainda pendente na tarefa 5):
 
 | Verificação | Relatório | Fonte | Estado |
 |---|---|---|---|
@@ -33,11 +33,11 @@ Reexecutada automaticamente em 06-12-2026 com `tools/verificacao_consistencia.py
 | Final | 30 / 20 / 10 | `final_cases.RUN-CP6-20261205-183401.results.json` | OK |
 | Lacunas F-31..F-49 | 19 / 10 / 9 | `gap_cases_cp6.RUN-CP6-20261205-183401.results.json` | OK |
 | Controlos P-BR05 e P-ROB | 9 PASS | `process/*.json` | OK |
-| Executions do workbook (RUN-CP6) | 58 linhas, mesmos veredictos | `TestResults_T08_CP06.xlsx` | OK |
+| Executions do workbook (RUN-CP6 + RUN-CP6-RUI) | 58 linhas Eduardo (Py 3.12.16) + 49 linhas Rui (Py 3.9.6); total 234 linhas, mesmos veredictos | `TestResults_T08_CP06_template.xlsx` e `TestResults_T08_CP06.xlsx` | OK |
 | Outputs observados no workbook | iguais aos `.results.json` | idem | OK (0 divergências) |
 | Regressão final CP05 → CP06 | sem divergências | `comparacao_cp5.txt` | OK |
 | Cobertura R01..R08 (24/24, 25/25, 17/17, 12/12, 7/7, 5/5, 5/5, 0/0; 95 ligações executadas; R08 documental) | secção 6 | `TestResults_T08_CP06_template.xlsx` (valores cacheados gravados com `fullCalcOnLoad="1"`, commit `78709cb`, sem log LibreOffice arquivado) e `evidence/coverage_valores_esperados.txt` | OK nos valores; validação visual no Microsoft Excel pendente (tarefa 3) |
-| Palavras do corpo do relatório | 1828 | `wc -w` e `len(corpo.split())` entre os marcadores do corpo | OK — dentro do limite revisto de 1600–2000 (adenda: feedback do docente) |
+| Palavras do corpo do relatório | 1872 | `wc -w` e `len(corpo.split())` entre os marcadores do corpo | OK — dentro do limite revisto de 1600–2000 (adenda: feedback do docente) |
 | Baseline do docente | só os 2 `.results.json` diferem | `diff -rq …_nao_mexer …B1.0 -x .DS_Store` | OK (ver secção 4) |
 
 ## 4. Adenda: feedback do docente CP01–CP04 (aplicada no CP06)
@@ -45,7 +45,7 @@ Reexecutada automaticamente em 06-12-2026 com `tools/verificacao_consistencia.py
 | Ponto | Onde foi tratado |
 |---|---|
 | Suite humana original congelada como artefacto separado | `baseline_humana/` (cópia de `Trabalho_CP2/human_cases.json`, commit `54ec4d3` de 30/10, anterior a `5f9567e` de 8/11, SHA-256 no README). As camadas (a)/(b)/(c) estão no relatório §3, na coluna "Rules / objective" da folha Test Cases e na DEMO |
-| Relatório mais curto | Corpo com 1828 palavras; tabelas do workbook não repetidas; correções a checkpoints anteriores no Anexo B |
+| Relatório mais curto | Corpo com 1872 palavras; tabelas do workbook não repetidas; correções a checkpoints anteriores no Anexo B |
 | PASS de teste IA não valida o oráculo | Relatório §3 (parágrafo a negrito) e §5; DEMO, bloco final com a frase-chave |
 | Sem hipóteses de causa | Pesquisa nos documentos CP06 sem ocorrências. No workbook, as linhas REV-01..03 da folha Static Review (herdadas do CP02 e que citavam a implementação) foram reescritas só com o texto das BR |
 

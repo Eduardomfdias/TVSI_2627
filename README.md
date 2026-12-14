@@ -93,7 +93,7 @@ TVSI_2627/
 │   ├── evidence/baseline_restauro_20261122/   # Evidência da reposição integral da baseline do docente
 │   └── runs/RUN-CP5-20261122-212810/          # Execução conforme Python 3.12.16, t6_comparacao e reproduções isoladas
 └── Trabalho_CP6/                              # Checkpoint 6 — Consolidação Quase-Final e Demonstração
-    ├── Relatorio_Final_rascunho.md            # Rascunho do relatório final (4–6 páginas; 1828 palavras no corpo)
+    ├── Relatorio_Final_rascunho.md            # Rascunho do relatório final (4–6 páginas; 1872 palavras no corpo)
     ├── Relatorio_CP6.md                       # Correções ao Word cumulativo e capítulo CP06
     ├── AI_DISCLOSURE.md                       # Declaração consolidada de IA e contribuições (CP01–CP06)
     ├── CP6_pendentes.md                       # Lista atualizada de pendências até 15/12/2026
@@ -124,6 +124,7 @@ TVSI_2627/
 | **Suite Final — camadas (a)+(b) (`H-01..H-16`, `F-17..F-30`)** | `RUN-CP6-20261205-183401` | **30** | **20** | **10** | Sem divergências face ao `RUN-CP5` |
 | **Casos de Lacuna — camada (c) (`F-31..F-49`)** | `RUN-CP6-20261205-183401` | **19** | **10** | **9** | Nenhum defeito novo (`DEF-01`, `DEF-03`, `DEF-04` apenas) |
 | **Controlos de Processo (`P-BR05-01..04`, `P-ROB-01..05`)** | `RUN-CP6-20261205-183401` | **9** | **9** | **0** | Repetidos em Python 3.12.16 com paridade face ao CP04 |
+| **Execução Individual Rui (`final_cases` + `gap_cases_cp6`)** | `RUN-CP6-RUI-20261209-095500` | **49** | **30** | **19** | Executado por Rui Carneiro (09-12-2026, macOS 26.7.3, Py 3.9.6 — abaixo de BR-06 3.10+); **0 divergências** face a `RUN-CP6` |
 
 > **Nota Metodológica Crucial:** Os casos `AI-05` e `AI-06` obtêm `PASS` no runner original porque as expectativas fornecidas pela IA reproduzem os próprios defeitos do código. A avaliação humana independente das regras de negócio demonstrou que estes casos contêm expectativas inválidas (`DATA-01` e `DATA-02`), tendo sido rejeitados na revisão. O runner histórico foi preservado sem adulteração artificial.
 
@@ -192,11 +193,11 @@ A baseline `shipping.py` ficou intacta. Os defeitos descrevem-se apenas por inpu
 
 ## CP06 — Relatório quase final e demonstração (9/12/2026)
 
-- Rascunho do relatório final (1828 palavras no corpo): `Trabalho_CP6/Relatorio_Final_rascunho.md`
+- Rascunho do relatório final (1872 palavras no corpo): `Trabalho_CP6/Relatorio_Final_rascunho.md`
 - Suite humana original congelada (`H-01..H-16`, commit `54ec4d3`): `Trabalho_CP6/baseline_humana/`
 - Workbook oficial (template do docente alargado, valores cacheados gravados e `fullCalcOnLoad="1"`; validação visual no Excel pendente): `Trabalho_CP6/TestResults_T08_CP06_template.xlsx`
 - Workbook detalhado de apoio (11 colunas em Executions): `Trabalho_CP6/TestResults_T08_CP06.xlsx`
-- Execução oficial: `Trabalho_CP6/runs/RUN-CP6-20261205-183401/` (ver `RUN_SUMMARY.md`)
+- Execuções CP06: `Trabalho_CP6/runs/RUN-CP6-20261205-183401/` (Eduardo Dias, Py 3.12.16) e `Trabalho_CP6/runs/RUN-CP6-RUI-20261209-095500/` (Rui Carneiro, 49 casos em Py 3.9.6, 0 divergências)
 - Verificação automática de consistência: `python3 Trabalho_CP6/tools/verificacao_consistencia.py` → `Trabalho_CP6/evidence/verificacao_consistencia.txt`
 - Declaração de IA (CP01–CP06): `Trabalho_CP6/AI_DISCLOSURE.md` (confirmação individual em `Trabalho_CP6/CONFIRMACAO_CONTRIBUICOES_CP06.md`)
 - Guião da demonstração: `Trabalho_CP6/DEMO.md` (script `Trabalho_CP6/tools/demo.sh`) e instruções de reprodução cruzada: `Trabalho_CP6/INSTRUCOES_REPRODUCAO_CRUZADA.md`

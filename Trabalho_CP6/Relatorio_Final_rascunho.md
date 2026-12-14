@@ -37,7 +37,7 @@ Revimos os 12 candidatos de IA como afirmações a verificar e não como orácul
 
 ## 4. Execuções e findings
 
-A suite (a) deu 10 PASS e 6 FAIL. Os 12 candidatos de IA originais deram 10 PASS e 2 FAIL (os dois no RUN-CP5-20261122-212810). A suite final, que junta (a) e (b) em 30 casos, deu 20 PASS e 10 FAIL. A camada (c), com 19 casos, deu 10 PASS e 9 FAIL. Estas duas últimas correram no RUN-CP6-20261205-183401. A suite final repetiu o resultado do CP05 caso a caso. Os nove controlos de processo (independência das chamadas e exit code 2 do runner) passaram em 3.12, tal como tinham passado em 3.9.6. O detalhe está na folha Executions e no `RUN_SUMMARY.md` de cada run.
+A suite (a) deu 10 PASS e 6 FAIL. Os 12 candidatos de IA originais deram 10 PASS e 2 FAIL (os dois no RUN-CP5-20261122-212810). A suite final, que junta (a) e (b) em 30 casos, deu 20 PASS e 10 FAIL. A camada (c), com 19 casos, deu 10 PASS e 9 FAIL. Estas duas últimas correram no RUN-CP6-20261205-183401 (Eduardo Dias, Python 3.12.16) e foram repetidas individualmente por Rui Carneiro em 09-12-2026 no RUN-CP6-RUI-20261209-095500 (macOS 26.7.3, Python 3.9.6 — abaixo de BR-06 3.10+, com 0 divergências nos 49 casos). A suite final repetiu o resultado do CP05 caso a caso. Os nove controlos de processo (independência das chamadas e exit code 2 do runner) passaram em 3.12, tal como tinham passado em 3.9.6. O detalhe está na folha Executions e no `RUN_SUMMARY.md` de cada run.
 
 Todos os FAIL com expectativa correta correspondem a quatro defeitos, descritos apenas pelo sintoma:
 
@@ -58,7 +58,7 @@ Estas conclusões valem só para este conjunto de 12 candidatos. O conjunto foi 
 
 Distinguimos cobertura por testes, evidência documental, requisitos não aplicáveis e lacunas por resolver. Na folha `Coverage` existem 95 ligações únicas entre requisitos e testes para R01–R07, todas executadas: R01 (24/24), R02 (25/25), R03 (17/17), R04 (12/12), R05 (7/7), R06 (5/5) e R07 (5/5). O R08 (BR-08), sobre proveniência da IA, oráculo independente e decisões de revisão, tem 0/0 ligações na matriz — valor que não significa cobertura de 100% por testes. Pela sua natureza procedimental, R08 não é aplicável à matriz de testes executáveis e é satisfeito por evidência documental (`Technique`, `AI_PROVENANCE.md`, `AI_DISCLOSURE.md` e `t6_comparacao.md`). Executar todas as 95 ligações de R01–R07 não prova correção; mostra apenas que cada regra foi exercitada.
 
-Ficam lacunas por resolver: tipos fora do JSON não foram testados, a partição REMOTE com express acima de 5000 g tem apenas sete pontos isolados (sem fronteira exata do sintoma) e os controlos de independência usam entradas fixas. Como limitações de processo, o grupo leu a aplicação no CP02 contra o charter (influenciando F-46/F-47, pelo que acrescentámos os pontos neutros F-48/F-49), e todas as execuções correram numa só máquina, mantendo-se pendente a reprodução cruzada.
+Ficam lacunas por resolver: tipos fora do JSON não foram testados, a partição REMOTE com express acima de 5000 g tem apenas sete pontos isolados (sem fronteira exata do sintoma) e os controlos de independência usam entradas fixas. Como limitações de processo, o grupo leu a aplicação no CP02 contra o charter (influenciando F-46/F-47, pelo que acrescentámos os pontos neutros F-48/F-49), e as execuções em Python 3.10+ (BR-06) correram numa só máquina, mantendo-se pendente a reprodução cruzada em 3.10+.
 
 O risco residual mais sério é o DEF-03, que afeta todas as encomendas REMOTE. Seguem-se o DEF-04 e o DEF-01.
 
@@ -67,7 +67,7 @@ O risco residual mais sério é o DEF-03, que afeta todas as encomendas REMOTE. 
 O estado das contribuições distingue trabalho realizado, revisto, validado e pendente (detalhe em `AI_DISCLOSURE.md`):
 
 - **Eduardo Dias (pg61456):** realizou a coordenação, charter, reposição da baseline e operação dos runs CP05/CP06 (incluindo P-BR05/P-ROB em 3.12.16); reviu BR-05 e validou resultados do RUN-CP5; mantém pendentes a revisão pós-9/12, o DOCX e o ZIP final.
-- **Rui Carneiro (pg63791):** realizou o desenho da suite humana (com Eduardo Dias), a rastreabilidade do workbook e o pacote CP05; validou nominalmente F-31 a F-49 (05-12-2026); coordena a consolidação da confirmação escrita de cada membro (pendente).
+- **Rui Carneiro (pg63791):** realizou o desenho da suite humana (com Eduardo Dias), a rastreabilidade do workbook, o pacote CP05 e a execução individual dos 49 casos no `RUN-CP6-RUI-20261209-095500` (09-12-2026); validou nominalmente F-31 a F-49 (05-12-2026); coordena a consolidação da confirmação escrita de cada membro (pendente).
 - **Érica Moreira (pg65641):** realizou a REV-03 e consta nos registos na supervisão de `RUN-AI` e validação das execuções humanas (`H-01..H-16` no CP04 e `RUN-CP5`); mantém pendentes a reprodução cruzada e a confirmação nominal das suas responsabilidades.
 - **Beatriz Barbosa (pg63744):** realizou a caracterização de defeitos e a REV-04, constando na validação de `RUN-AI`, `F-17..F-30` (CP04) e `RUN-CP5`; mantém pendentes a confirmação visual opcional no Excel e a confirmação nominal das suas responsabilidades.
 
@@ -87,7 +87,7 @@ Usámos o Claude (CP01) e o Claude Code (CP02 a CP06, com os modelos Sonnet 4.6 
 | Workbook detalhado de apoio (11 colunas em Executions) | `Trabalho_CP6/TestResults_T08_CP06.xlsx` · CSV em `Trabalho_CP6/csv_import/layout_professor/` |
 | Execução CP05 (humana, IA, final) | `Trabalho_CP5/runs/RUN-CP5-20261122-212810/` (inclui `t6_comparacao.md` e `reproducoes_isoladas.txt`) |
 | Desenho e validação F-31..F-49 | `Trabalho_CP6/gap_cases_cp6*.json` · `validacao_gap_cases.md` · `evidence/sha256_desenho_congelado.txt` |
-| Execução CP06 | `Trabalho_CP6/runs/RUN-CP6-20261205-183401/` |
+| Execuções CP06 | `Trabalho_CP6/runs/RUN-CP6-20261205-183401/` (Eduardo Dias, Py 3.12.16) · `Trabalho_CP6/runs/RUN-CP6-RUI-20261209-095500/` (Rui Carneiro, Py 3.9.6) |
 | Cobertura e consistência | `Trabalho_CP6/evidence/coverage_valores_esperados.txt` · `evidence/verificacao_consistencia.txt` |
 | Oráculo | `Trabalho_CP5/tools/oracle.py` |
 | Declaração de IA | `Trabalho_CP6/AI_DISCLOSURE.md` · `Trabalho_CP6/ai_log/` |
