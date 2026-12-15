@@ -1,0 +1,4 @@
+gap_cases_cp6 exit=1
+final_cases exit=1
+br05 exit=0
+runner_robustness exit=0

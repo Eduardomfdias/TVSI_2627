@@ -1,0 +1,9 @@
+Run ID: RUN-CP6-RUI-20261209-095500
+Date UTC: 2026-12-09T09:53:54Z
+Tester: Rui Carneiro (pg63791)
+Build: T08-B1.0
+OS: macOS 26.7.3 (25G342), arm64
+Kernel: Darwin MacBook-Air-de-Admin.local 25.6.0 Darwin Kernel Version 25.6.0: Mon Oct 12 00:40:18 PDT 2026; root:xnu-12377.161.15.701.48~2/RELEASE_ARM64_T8142 arm64
+Python: Python 3.9.6 (/usr/bin/python3)
+BR-06 compliance note: Python 3.9.6 is below the BR-06 requirement (3.10+); this is the only Python interpreter installed on Rui's machine. Executed as Rui's individual verification run and compared case-by-case against RUN-CP6-20261205-183401 (Python 3.12.16).
+Git HEAD: de99f236ce255745fe291339c47e13ed88e0c53f

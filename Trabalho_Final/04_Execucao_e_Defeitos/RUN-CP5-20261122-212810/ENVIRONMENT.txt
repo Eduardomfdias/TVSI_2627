@@ -1,0 +1,20 @@
+Run ID: RUN-CP5-20261122-212810
+Data: 2026-11-22T21:28:11Z
+SO: macOS 27.2.1 (arm64)
+Python: Python 3.12.16
+Comando: /opt/homebrew/bin/python3.12 -E -s run_cases.py <suite>.json (cwd = cópia limpa app/)
+Build: T08-B1.0
+Tester: a confirmar (sessão Claude Code na máquina de Eduardo Dias)
+
+# Nota acrescentada em 2026-12-05 (CP06), sem alterar as linhas acima:
+# Tester confirmado pelo grupo: Rui Carneiro (operador da sessão Claude Code que executou este run).
+# Validação dos resultados: Eduardo Dias, Érica Moreira e Beatriz Barbosa.
+
+# Nota acrescentada em 2026-12-06 (CP06), sem alterar as linhas acima:
+# O workbook entregue no CP05 (Trabalho_CP5/entregue/TestResults_T08_CP05.xlsx) indica "Eduardo Dias" como tester
+# nas 71 execuções deste run, o que contradiz a nota de 2026-12-05. Discrepância a resolver pelo grupo antes de 15/12
+# (CP6_pendentes.md, tarefa 7).
+
+# Nota acrescentada em 2026-12-06 (CP06), resolve as duas notas acima:
+# Tester confirmado: Eduardo Dias (operou a sessão Claude Code na sua máquina), coerente com o workbook entregue no CP05.
+# A nota de 2026-12-05 que indicava Rui Carneiro estava errada. Validação dos resultados: Eduardo Dias, Érica Moreira e Beatriz Barbosa.

@@ -1,0 +1,4 @@
+final_cases RUN-CP6-20261205-183401 vs RUN-CP5-20261122-212810 (ambos Python 3.12.16, macOS 27.2.1 arm64)
+Casos: CP6=30 CP5=30 | PASS/FAIL CP6=(20, 10) CP5=(20, 10)
+Comparação caso a caso de input, expected, actual e verdict.
+Divergências: nenhuma

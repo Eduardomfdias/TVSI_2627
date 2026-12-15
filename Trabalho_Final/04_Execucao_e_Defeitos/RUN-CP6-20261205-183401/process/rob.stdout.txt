@@ -1,0 +1,6 @@
+P-ROB-01 PASS exit= 2 | Usage: python run_cases.py cases.json
+P-ROB-02 PASS exit= 2 | CASE FILE ERROR: [Errno 2] No such file or directory: 'non_existent_file.json'
+P-ROB-03 PASS exit= 2 | CASE FILE ERROR: Expecting property name enclosed in double quotes: line 1 column 3 (char 2)
+P-ROB-04 PASS exit= 2 | CASE FILE ERROR: duplicate case IDs
+P-ROB-05 PASS exit= 2 | CASE FILE ERROR: cases must be a JSON list
+overall: PASS
